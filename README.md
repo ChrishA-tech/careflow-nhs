@@ -1,6 +1,6 @@
 # CareFlow NHS
 
-Phase 0 CLI for inspecting published NHS England waiting-time aggregates and the blueprint’s 330-skill implementation backlog. Python 3.10 or later. The CLI runs offline using a bundled input snapshot and has no third-party dependencies.
+Phase 0 CLI for inspecting published NHS England waiting-time aggregates and the blueprint’s 330-skill implementation backlog. Python 3.10 or later. Snapshot commands run offline. The CLI has no third-party Python dependencies.
 
 ```sh
 python -m careflow check
@@ -18,6 +18,18 @@ The bundled snapshot uses the 12 November 2026 releases for September RTT and Oc
 
 For a later release, prepare a CSV with the header in `careflow/data/waiting_times.csv` and run `python -m careflow baseline --input path/to/snapshot.csv`. The CLI validates the input format. Verify updated values against the linked releases before distributing them.
 
-## Scope
+## Governed skill execution
 
-The catalogue records IDs and names from pages 10–15. Skill execution, the LLM orchestrator, specialist agents and NHS integrations are future implementation work. This build processes public aggregates and is intended for offline operational reporting.
+```sh
+python -m careflow run waiting-times
+python -m careflow run data-quality
+python -m careflow run sandbox-pds
+python -m careflow run integration-check
+python -m careflow run integration-check --model gpt-4.1-mini
+```
+
+The executable registry covers waiting-time reporting (CF-11-025), snapshot data quality (CF-11-022), and NHS number verification against the fixed synthetic PDS fixture (CF-01-001). Save the JSON output to retain the timestamped run events, approved plan, skill versions, and evidence or operator-review status. Exit codes are 0 for a completed run, 2 for a blocked plan, and 3 for a failed skill in a degraded run. Independent steps retain their results when another step fails.
+
+The default planner uses rules. With `--model`, set `OPENAI_API_KEY` in the environment and choose a model that supports structured outputs. The model receives an enumerated purpose and approved skill metadata. Local policy checks the complete plan before calling any skill. The PDS connector performs a GET against a fixed NHS sandbox fixture and returns verification metadata. [NHS England PDS sandbox example](https://developer.community.nhs.uk/t/personal-demographics-service-fhir-api-onboarding-error/6096)
+
+The remaining blueprint skills are catalogue entries. Production PDS, e-Referral and trust EPR access require approved environments and credentials. This CLI covers aggregate reporting and synthetic integration checks.
