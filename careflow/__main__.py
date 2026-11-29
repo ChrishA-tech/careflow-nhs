@@ -7,6 +7,7 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from .journey import SCENARIOS, run_journey
 from .orchestration import PURPOSES, run
 
 DATA = Path(__file__).with_name("data")
@@ -93,12 +94,18 @@ def main(argv=None):
         command.add_argument("--input", type=Path, default=DATA / "waiting_times.csv")
     catalogue = commands.add_parser("catalogue")
     catalogue.add_argument("--group", choices=[f"{i:02}" for i in range(1, 13)])
+    journey = commands.add_parser("journey", help="run a synthetic patient journey")
+    journey.add_argument("scenario", choices=SCENARIOS)
     execute = commands.add_parser("run")
     execute.add_argument("purpose", choices=PURPOSES)
     execute.add_argument("--input", type=Path, default=DATA / "waiting_times.csv")
     execute.add_argument("--model", help="OpenAI model for structured planning")
     try:
         args = parser.parse_args(argv)
+        if args.command == "journey":
+            result = run_journey(args.scenario)
+            print(json.dumps(result, indent=2))
+            return 0 if result["status"] == "completed" else 3
         if args.command == "run":
             names = {
                 skill["id"]: skill["name"]
