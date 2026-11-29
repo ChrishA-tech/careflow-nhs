@@ -7,6 +7,8 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from .orchestration import PURPOSES, run
+
 DATA = Path(__file__).with_name("data")
 GROUP_COUNTS = (35, 30, 30, 30, 25, 25, 20, 25, 20, 25, 25, 40)
 FIELDS = (
@@ -91,8 +93,20 @@ def main(argv=None):
         command.add_argument("--input", type=Path, default=DATA / "waiting_times.csv")
     catalogue = commands.add_parser("catalogue")
     catalogue.add_argument("--group", choices=[f"{i:02}" for i in range(1, 13)])
+    execute = commands.add_parser("run")
+    execute.add_argument("purpose", choices=PURPOSES)
+    execute.add_argument("--input", type=Path, default=DATA / "waiting_times.csv")
+    execute.add_argument("--model", help="OpenAI model for structured planning")
     try:
         args = parser.parse_args(argv)
+        if args.command == "run":
+            names = {
+                skill["id"]: skill["name"]
+                for group in read_catalogue() for skill in group["skills"]
+            }
+            result = run(args.purpose, names, lambda: read_baseline(args.input), args.model)
+            print(json.dumps(result, indent=2))
+            return {"completed": 0, "blocked": 2, "degraded": 3}[result["status"]]
         if args.command == "catalogue":
             groups = read_catalogue()
             print(json.dumps([g for g in groups if args.group in (None, g["id"])], indent=2))
