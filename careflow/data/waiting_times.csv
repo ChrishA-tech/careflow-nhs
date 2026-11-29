@@ -1,0 +1,6 @@
+series,period,geography,published,metric,value,unit,standard,source
+RTT,2026-09,England,2026-11-12,Pathways waiting to start treatment,7.4,million pathways,,https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/Sep26-RTT-SPN-publication-PDF-391K-ojyW5x.pdf
+RTT,2026-09,England,2026-11-12,Incomplete pathways within 18 weeks,65.8,%,92,https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/Sep26-RTT-SPN-publication-PDF-391K-ojyW5x.pdf
+RTT,2026-09,England,2026-11-12,Median wait for incomplete pathways,12.2,weeks,,https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/Sep26-RTT-SPN-publication-PDF-391K-ojyW5x.pdf
+AE,2026-10,England,2026-11-12,A&E attendances completed within 4 hours,74.0,%,95,https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/Statistical-commentary-October-2026-DW43tf.pdf
+AE,2026-10,England,2026-11-12,A&E waits over 12 hours from decision to admit to admission,57840,waits,,https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/Statistical-commentary-October-2026-DW43tf.pdf
