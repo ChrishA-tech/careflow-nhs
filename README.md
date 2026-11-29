@@ -33,3 +33,15 @@ The executable registry covers waiting-time reporting (CF-11-025), snapshot data
 The default planner uses rules. With `--model`, set `OPENAI_API_KEY` in the environment and choose a model that supports structured outputs. The model receives an enumerated purpose and approved skill metadata. Local policy checks the complete plan before calling any skill. The PDS connector performs a GET against a fixed NHS sandbox fixture and returns verification metadata. [NHS England PDS sandbox example](https://developer.community.nhs.uk/t/personal-demographics-service-fhir-api-onboarding-error/6096)
 
 The remaining blueprint skills are catalogue entries. Production PDS, e-Referral and trust EPR access require approved environments and credentials. This CLI covers aggregate reporting and synthetic integration checks.
+
+## Ten-step journey simulation
+
+```sh
+python -m careflow journey routine
+python -m careflow journey clinical-review
+python -m careflow journey capacity-shortage
+```
+
+The journey orchestrator dispatches scoped tasks to Communications, Triage, Scheduling, A&E Flow, Diagnostics, Capacity, Discharge and Safety workers. Every worker invocation runs in a separate local subprocess. The Safety worker checks consent and step order before dispatch. Each completed step returns evidence for the run log. A clinical review, capacity shortage or worker failure ends the run with a named review role and exit code 3.
+
+The simulation uses built-in synthetic cases and a deterministic plan. The staff route and discharge authorisation are fixture values. Offers, messages, diagnostic requests and write-back are simulated. The audit output records the review role for inspection and has no connection to a staffed queue. The separate `run` command retains the optional LLM planner and the real NHS aggregate and PDS sandbox integrations.
