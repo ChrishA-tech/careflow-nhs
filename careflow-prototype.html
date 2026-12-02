@@ -1,0 +1,1108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>CareFlow Prototype — CareFlow NHS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef3f6; --surface:#ffffff; --surface2:#f7fafc; --ink:#16232c; --muted:#4c6272; --line:#d3dde4;
+  --nhs:#005eb8; --nhs-dark:#003087; --nhs-bright:#0072ce; --aqua:#007a74; --green:#007f3b; --green-bg:#e6f4ec;
+  --red:#b91c0f; --red-bg:#fdecea; --amber:#9a5b00; --amber-bg:#fdf3e0; --blue-bg:#e8f1fa;
+  --chip:#e3ecf3; --shadow:0 1px 3px rgba(16,42,67,.10),0 8px 24px rgba(16,42,67,.06);
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a141d; --surface:#12222f; --surface2:#162a3a; --ink:#e9f2f7; --muted:#a7bccb; --line:#2a4152;
+    --nhs:#4da3e8; --nhs-dark:#8fc3f2; --nhs-bright:#5aa9ec; --aqua:#3ec6bb; --green:#4cc47a; --green-bg:#123324;
+    --red:#ff8a7a; --red-bg:#3d1a14; --amber:#f5b95e; --amber-bg:#3a2a10; --blue-bg:#16324a;
+    --chip:#1b3347; --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.25);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important; transition:none!important} }
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55}
+h1,h2,h3,.disp{font-family:"Archivo","Atkinson Hyperlegible",system-ui,sans-serif;line-height:1.15;margin:0}
+a{color:var(--nhs)}
+button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:2.25rem}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 64px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:4px}
+
+/* ---------- header ---------- */
+.hero{background:var(--nhs-dark);color:#fff;margin:0 -16px;padding:28px 20px 0;border-radius:0}
+@media (prefers-color-scheme: dark){ .hero{background:#0d2c52} }
+.hero-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.proto-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:6px 14px;font-size:.83rem;font-weight:700;letter-spacing:.02em}
+.proto-pill .dot{width:9px;height:9px;border-radius:50%;background:#41d98d;box-shadow:0 0 0 3px rgba(65,217,141,.25)}
+.hero h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:800;letter-spacing:-.01em;margin:18px 0 8px}
+.hero h1 span{color:#8fc3f2}
+.hero p.lede{max-width:720px;color:#d7e7f5;font-size:1.06rem;margin:0 0 20px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;border:2px solid transparent;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;min-height:44px}
+.btn-light{background:#fff;color:#003087}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn-primary{background:var(--nhs);color:#fff}
+.btn-primary:hover{background:var(--nhs-bright)}
+.btn-plain{background:var(--chip);color:var(--ink)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.stats{background:var(--surface);border-radius:14px 14px 0 0;padding:18px 18px 14px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;box-shadow:var(--shadow)}
+.stat b{display:block;font-family:"Archivo",sans-serif;font-size:1.65rem;color:var(--nhs-dark)}
+@media (prefers-color-scheme: dark){ .stat b{color:var(--nhs-bright)} }
+.stat span{font-size:.86rem;color:var(--muted);display:block;line-height:1.4}
+.stat .vs{font-size:.78rem;font-weight:700;color:var(--red)}
+.source-note{grid-column:1/-1;font-size:.78rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin:0}
+@media (max-width:760px){ .stats{grid-template-columns:1fr 1fr} }
+
+/* ---------- nav chips ---------- */
+.navchips{position:sticky;top:0;z-index:20;background:var(--bg);padding:12px 0 8px;display:flex;gap:8px;flex-wrap:wrap}
+.navchips a{background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:.9rem;border-radius:999px;padding:9px 16px;min-height:40px;display:inline-flex;align-items:center;box-shadow:var(--shadow)}
+.navchips a:hover{border-color:var(--nhs);color:var(--nhs)}
+
+/* ---------- sections ---------- */
+section{margin-top:44px}
+.sec-head{margin-bottom:16px}
+.sec-head h2{font-size:clamp(1.45rem,3.5vw,2rem);font-weight:800}
+.sec-head p{color:var(--muted);max-width:760px;margin:6px 0 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;border-radius:6px;padding:3px 8px;background:var(--blue-bg);color:var(--nhs-dark)}
+@media (prefers-color-scheme: dark){ .tag{color:var(--nhs-bright)} }
+
+/* ---------- console ---------- */
+.console-grid{display:grid;grid-template-columns:380px 1fr;gap:16px;align-items:start}
+@media (max-width:900px){ .console-grid{grid-template-columns:1fr} }
+label.flabel{display:block;font-weight:700;font-size:.92rem;margin:16px 0 6px}
+label.flabel:first-child{margin-top:0}
+textarea,select,input[type="text"]{width:100%;font:inherit;color:var(--ink);background:var(--surface2);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{resize:vertical;min-height:84px}
+.scen-row{display:flex;flex-wrap:wrap;gap:8px}
+.scen{border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;min-height:40px}
+.scen[aria-pressed="true"]{background:var(--nhs);border-color:var(--nhs);color:#fff}
+.fail-box{border:1.5px dashed var(--amber);background:var(--amber-bg);border-radius:12px;padding:12px 14px;margin-top:18px}
+.fail-box h3{font-size:.95rem;margin-bottom:4px}
+.fail-box p{font-size:.85rem;color:var(--muted);margin:0 0 8px}
+.switch{display:flex;align-items:flex-start;gap:10px;padding:9px 4px;cursor:pointer;min-height:44px}
+.switch input{width:20px;height:20px;margin-top:2px;accent-color:var(--nhs);flex:none}
+.switch span{font-size:.92rem}
+.switch small{display:block;color:var(--muted);font-size:.8rem}
+.run-row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.run-row .btn{flex:1}
+
+.trace-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.live-badge{font-size:.8rem;font-weight:700;border-radius:999px;padding:5px 12px;background:var(--chip);color:var(--muted)}
+.live-badge.on{background:var(--green-bg);color:var(--green)}
+.empty-state{border:1.5px dashed var(--line);border-radius:12px;padding:26px 18px;text-align:center;color:var(--muted)}
+.empty-state b{color:var(--ink);display:block;font-size:1.05rem;margin-bottom:4px}
+.step{display:grid;grid-template-columns:38px 1fr auto;gap:12px;padding:13px 0;border-top:1px solid var(--line);opacity:.38}
+.step:first-of-type{border-top:none}
+.step.active,.step.done,.step.failed,.step.recovered,.step.escalated{opacity:1}
+.step .ico{width:38px;height:38px;border-radius:50%;background:var(--chip);display:flex;align-items:center;justify-content:center;font-family:"Archivo",sans-serif;font-weight:800;font-size:.8rem;color:var(--muted)}
+.step.active .ico{background:var(--nhs);color:#fff}
+.step.done .ico{background:var(--green);color:#fff}
+.step.failed .ico{background:var(--red);color:#fff}
+.step.recovered .ico{background:var(--amber);color:#fff}
+.step.escalated .ico{background:var(--red);color:#fff}
+.step h4{margin:0;font-size:.98rem}
+.step h4 .agent{color:var(--nhs);font-weight:700}
+.step p{margin:2px 0 0;font-size:.87rem;color:var(--muted)}
+.step .skill{font-size:.78rem;background:var(--chip);border-radius:6px;padding:2px 7px;display:inline-block;margin-top:5px;color:var(--ink)}
+.step .status{font-size:.78rem;font-weight:700;text-align:right;white-space:nowrap}
+.conf{margin-top:7px;height:8px;background:var(--chip);border-radius:99px;overflow:hidden;max-width:340px}
+.conf i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .5s ease}
+.conf.low i{background:var(--red)}
+.conf-note{font-size:.78rem;color:var(--muted)}
+.decision{margin-top:16px;border-radius:12px;padding:16px 18px;background:var(--green-bg);border:1.5px solid var(--green);display:none}
+.decision.show{display:block}
+.decision.warn{background:var(--amber-bg);border-color:var(--amber)}
+.decision.stop{background:var(--red-bg);border-color:var(--red)}
+.decision h3{font-size:1.08rem;margin-bottom:6px}
+.decision dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 0}
+.decision dt{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.decision dd{margin:2px 0 0;font-weight:700}
+.session-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.session-strip .pill{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:.85rem;font-weight:700}
+.session-strip .pill b{color:var(--nhs)}
+
+/* ---------- architecture ---------- */
+.orch{border:2px solid var(--nhs);background:var(--blue-bg);border-radius:var(--radius);padding:18px;text-align:center;margin-bottom:14px}
+.orch h3{font-size:1.2rem}
+.orch p{color:var(--muted);margin:4px auto 0;max-width:640px;font-size:.93rem}
+.agent-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:900px){ .agent-grid{grid-template-columns:1fr 1fr} }
+@media (max-width:480px){ .agent-grid{grid-template-columns:1fr} }
+.agent-card{text-align:left;font:inherit;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:16px;cursor:pointer;color:var(--ink);box-shadow:var(--shadow);min-height:44px}
+.agent-card:hover{border-color:var(--nhs)}
+.agent-card[aria-pressed="true"]{border-color:var(--nhs);background:var(--blue-bg)}
+.agent-card .num{font-family:"Archivo",sans-serif;font-weight:800;color:var(--nhs);font-size:.8rem}
+.agent-card h3{font-size:1.02rem;margin:4px 0 5px}
+.agent-card p{margin:0;font-size:.86rem;color:var(--muted)}
+.agent-card .owns{margin-top:9px;font-size:.78rem;font-weight:700;color:var(--aqua)}
+
+/* ---------- skills ---------- */
+.skills-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.skills-tools input[type="text"]{flex:1;min-width:200px}
+.total-badge{background:var(--nhs-dark);color:#fff;border-radius:12px;padding:10px 18px;font-family:"Archivo",sans-serif;font-weight:800;font-size:1.05rem;white-space:nowrap}
+@media (prefers-color-scheme: dark){ .total-badge{background:#0d2c52} }
+.skill-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+@media (max-width:820px){ .skill-grid{grid-template-columns:1fr} }
+.skill-group{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.skill-group.hide{display:none}
+.skill-group summary{cursor:pointer;list-style:none;padding:16px 18px;display:flex;gap:12px;align-items:center;min-height:52px}
+.skill-group summary::-webkit-details-marker{display:none}
+.skill-group .count{margin-left:auto;background:var(--nhs);color:#fff;font-family:"Archivo",sans-serif;font-weight:800;border-radius:999px;padding:4px 13px;font-size:.95rem;flex:none}
+.skill-group h3{font-size:1rem}
+.skill-group .owner{font-size:.8rem;color:var(--aqua);font-weight:700}
+.skill-group ul{margin:0;padding:2px 18px 16px 34px;color:var(--muted);font-size:.9rem;columns:1}
+.skill-group li{margin-bottom:3px;break-inside:avoid}
+.skill-group .more{padding:0 18px 14px 34px;font-size:.82rem;color:var(--muted);font-style:italic}
+
+/* ---------- journey ---------- */
+.journey{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media (max-width:860px){ .journey{grid-template-columns:1fr} }
+.jstep{display:flex;gap:12px;width:100%;text-align:left;font:inherit;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;cursor:pointer;color:var(--ink);align-items:center;min-height:52px}
+.jstep .n{width:34px;height:34px;flex:none;border-radius:50%;background:var(--chip);display:flex;align-items:center;justify-content:center;font-family:"Archivo",sans-serif;font-weight:800;font-size:.85rem}
+.jstep[aria-pressed="true"]{border-color:var(--nhs);background:var(--blue-bg)}
+.jstep[aria-pressed="true"] .n{background:var(--nhs);color:#fff}
+.jstep b{font-size:.96rem}
+.jstep span{display:block;font-size:.82rem;color:var(--muted)}
+.jdetail{position:sticky;top:70px}
+.jdetail h3{font-size:1.15rem;margin-bottom:6px}
+.jdetail p{color:var(--muted);margin:0 0 10px}
+.jdetail ul{margin:0;padding-left:20px}
+.jdetail li{margin-bottom:4px}
+
+/* ---------- errors ---------- */
+.layers{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media (max-width:980px){ .layers{grid-template-columns:1fr 1fr} }
+@media (max-width:520px){ .layers{grid-template-columns:1fr} }
+.layer{border-radius:var(--radius);padding:16px;color:#fff}
+.layer h3{font-size:1rem;margin-bottom:5px}
+.layer p{margin:0;font-size:.85rem;opacity:.93}
+.layer .ln{font-family:"Archivo",sans-serif;font-weight:800;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.l1{background:#005eb8}.l2{background:#007a74}.l3{background:#8a5a00}.l4{background:#5b4bc4}.l5{background:#b91c0f}
+@media (prefers-color-scheme: dark){ .l4{background:#4a3fa8} }
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin-top:16px}
+@media (max-width:860px){ .two-col{grid-template-columns:1fr} }
+table.log{width:100%;border-collapse:collapse;font-size:.87rem}
+table.log th{text-align:left;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:8px 8px;border-bottom:2px solid var(--line)}
+table.log td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.sev{font-size:.72rem;font-weight:800;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.sev.crit{background:var(--red-bg);color:var(--red)}
+.sev.warn{background:var(--amber-bg);color:var(--amber)}
+.sev.info{background:var(--blue-bg);color:var(--nhs-dark)}
+@media (prefers-color-scheme: dark){ .sev.info{color:var(--nhs-bright)} }
+.log-scroll{max-height:430px;overflow:auto}
+.chart-box{margin-top:6px}
+.chart-box h3{font-size:1rem;margin-bottom:2px}
+.chart-box .sub{font-size:.82rem;color:var(--muted);margin:0 0 8px}
+svg text{font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
+.tax{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+@media (max-width:860px){ .tax{grid-template-columns:1fr 1fr} }
+@media (max-width:520px){ .tax{grid-template-columns:1fr} }
+.tax div{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tax b{display:block;font-size:.93rem}
+.tax span{font-size:.83rem;color:var(--muted)}
+.loop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.loop .node{background:var(--blue-bg);border:1px solid var(--nhs);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:.86rem;font-weight:700}
+.loop .arr{color:var(--muted);font-weight:800}
+
+/* ---------- pilot ---------- */
+.pilot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:860px){ .pilot-grid{grid-template-columns:1fr} }
+.phase{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.phase .when{font-family:"Archivo",sans-serif;font-weight:800;color:var(--nhs);font-size:.82rem;text-transform:uppercase;letter-spacing:.05em}
+.phase h3{margin:5px 0 6px;font-size:1.05rem}
+.phase p,.phase li{font-size:.9rem;color:var(--muted)}
+.phase ul{margin:6px 0 0;padding-left:18px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;align-items:start}
+@media (max-width:860px){ .kv{grid-template-columns:1fr} }
+.kv ul{margin:8px 0 0;padding-left:20px}
+.kv li{margin-bottom:5px}
+footer{margin-top:48px;border-top:2px solid var(--line);padding-top:18px;color:var(--muted);font-size:.86rem}
+footer b{color:var(--ink)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- live public stats ---------- */
+.live-banner{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--green-bg);border:1.5px solid var(--green);border-radius:var(--radius);padding:14px 18px;margin-bottom:14px}
+.live-banner b{font-size:1rem}
+.live-banner p{margin:2px 0 0;color:var(--muted);font-size:.9rem;max-width:760px}
+.live-dot{width:11px;height:11px;border-radius:50%;background:var(--green);flex:none;box-shadow:0 0 0 4px rgba(0,127,59,.18)}
+.live-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media (max-width:980px){ .live-grid{grid-template-columns:1fr 1fr} }
+@media (max-width:620px){ .live-grid{grid-template-columns:1fr} }
+.dataset{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column}
+.dataset .d-head{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.dataset h3{font-size:1.05rem;margin:8px 0 2px}
+.dataset .period{font-size:.8rem;font-weight:700;color:var(--aqua);text-transform:uppercase;letter-spacing:.04em}
+.dataset .big{font-family:"Archivo",sans-serif;font-size:2rem;font-weight:800;color:var(--nhs-dark);line-height:1.1;margin:6px 0 2px}
+@media (prefers-color-scheme: dark){ .dataset .big{color:var(--nhs-bright)} }
+.dataset .big small{font-size:1rem;font-weight:700;color:var(--muted)}
+.dataset p{font-size:.9rem;color:var(--muted);margin:4px 0 0}
+.dataset ul{margin:8px 0 0;padding-left:18px;font-size:.9rem}
+.dataset li{margin-bottom:4px}
+.dataset .src{margin-top:auto;padding-top:12px;font-size:.8rem}
+.perf{margin-top:10px}
+.perf .perf-row{display:flex;justify-content:space-between;font-size:.8rem;font-weight:700;margin-bottom:4px}
+.perf .track{height:10px;background:var(--chip);border-radius:99px;position:relative;overflow:visible}
+.perf .fill{height:100%;border-radius:99px;background:var(--red)}
+.perf .fill.mid{background:#c77400}
+.perf .target-mark{position:absolute;top:-4px;width:3px;height:18px;background:var(--ink);border-radius:2px}
+.perf .perf-note{font-size:.78rem;color:var(--muted);margin-top:5px}
+.kv-rows{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;align-items:start}
+@media (max-width:860px){ .kv-rows{grid-template-columns:1fr} }
+.mini-list{margin:0;padding:0;list-style:none}
+.mini-list li{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.mini-list li:last-child{border-bottom:none}
+.mini-list .v{font-family:"Archivo",sans-serif;font-weight:800;white-space:nowrap}
+.mini-list .sub{width:100%;font-size:.8rem;color:var(--muted)}
+.sources{font-size:.85rem;color:var(--muted)}
+.sources li{margin-bottom:5px;word-break:break-word}
+.uses{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+@media (max-width:860px){ .uses{grid-template-columns:1fr 1fr} }
+@media (max-width:520px){ .uses{grid-template-columns:1fr} }
+.uses div{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.88rem}
+.uses b{display:block;font-size:.93rem;margin-bottom:2px}
+.uses span{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="hero-top">
+      <span class="proto-pill"><span class="dot" aria-hidden="true"></span> WORKING PROTOTYPE · SKELETON BUILD v0.2</span>
+      <span class="proto-pill">Public NHS England stats connected · Patient journeys simulated</span>
+    </div>
+    <h1>CareFlow <span>NHS</span></h1>
+    <p class="lede">An agentic AI + LLM care navigator that runs one patient journey end to end — orchestrator LLM, eight specialist agents and 330 skills — to cut the queues, wrong referrals, empty slots and blocked beds that create NHS waiting times. Every action is checked, every error is caught, contained, recovered or escalated.</p>
+    <div class="hero-actions">
+      <a class="btn btn-light" href="#console">▶ Run the live prototype</a>
+      <a class="btn btn-ghost" href="#skills">Browse the 330 skills</a>
+      <a class="btn btn-ghost" href="#errors">Error handling &amp; analysis</a>
+    </div>
+    <div class="stats" role="group" aria-label="The waiting-time problem in England">
+      <div class="stat"><b>7.4m</b><span>treatment pathways waiting for care in England</span><span class="vs">Sep 2026 · RTT</span></div>
+      <div class="stat"><b>65.8%</b><span>seen within 18 weeks</span><span class="vs">Target: 92%</span></div>
+      <div class="stat"><b>12.2 wks</b><span>median wait for treatment</span><span class="vs">Sep 2026 · RTT</span></div>
+      <div class="stat"><b>74.0%</b><span>of A&amp;E patients dealt with in 4 hours · 57,840 waited 12+ hours for a bed</span><span class="vs">Target: 95% · Oct 2026</span></div>
+      <p class="source-note">Headline figures: real public NHS England statistics published 12 November 2026 (September 2026 RTT and October 2026 A&amp;E), England only — snapshot fetched for this page on 29 November 2026. See the full connected dataset below. Patient journeys, slots and error rates elsewhere on this page are still simulated prototype data.</p>
+    </div>
+  </header>
+
+  <nav class="navchips" aria-label="Page sections">
+    <a href="#livestats">Live NHS stats ●</a>
+    <a href="#console">Prototype console</a>
+    <a href="#architecture">Agents</a>
+    <a href="#skills">330 skills</a>
+    <a href="#journey">Patient journey</a>
+    <a href="#errors">Errors &amp; analysis</a>
+    <a href="#pilot">Pilot &amp; governance</a>
+  </nav>
+
+  <!-- ================= LIVE PUBLIC NHS STATS ================= -->
+  <section id="livestats" aria-labelledby="live-h">
+    <div class="sec-head">
+      <h2 id="live-h">Live NHS stats — public data, connected</h2>
+      <p>The headline problem is no longer typed in by hand or simulated. This section is built from NHS England's published public statistics — the latest monthly releases available on 29 November 2026 — covering planned care, A&amp;E, diagnostics, cancer, ambulances and beds. These are England-wide aggregate figures, published monthly under the Open Government Licence. They are not live patient-level data: no individual's wait, bed or slot is shown, and none is available publicly.</p>
+    </div>
+
+    <div class="live-banner" role="status">
+      <div style="display:flex;gap:12px;align-items:flex-start">
+        <span class="live-dot" aria-hidden="true" style="margin-top:6px"></span>
+        <div>
+          <b>Connected — snapshot of the latest published releases</b>
+          <p>Fetched 29 November 2026 · Main releases published by NHS England on 12 November 2026 (RTT, A&amp;E, diagnostics &amp; cancer for Sep / Oct 2026) and 19 November 2026 (beds Q2 2026/27). This is a static page, so it shows that dated snapshot rather than polling NHS England on every open — the next monthly release is due in December 2026 and a rebuild will refresh it. Every figure below names its month, its standard, and its source.</p>
+        </div>
+      </div>
+      <a class="btn btn-primary" href="#live-sources" style="flex:none">Sources &amp; definitions ↓</a>
+    </div>
+
+    <div class="live-grid">
+      <article class="dataset">
+        <div class="d-head"><span class="tag">RTT · Planned care</span><span class="period">Sep 2026</span></div>
+        <div class="big">7.4m <small>pathways waiting</small></div>
+        <p>An estimated <b>6.24 million</b> individual patients (some wait on more than one pathway). Median wait <b>12.2 weeks</b>.</p>
+        <div class="perf" aria-label="65.8 percent within 18 weeks against a 92 percent standard">
+          <div class="perf-row"><span>Within 18 weeks</span><span>65.8% · Standard 92%</span></div>
+          <div class="track"><div class="fill" style="width:65.8%"></div><span class="target-mark" style="left:92%" title="92% standard"></span></div>
+          <div class="perf-note">▲ 4.0 points better than Sep 2025 — still 26.2 points short of the standard.</div>
+        </div>
+        <ul>
+          <li><b>116,353</b> waiting over 52 weeks</li>
+          <li><b>12,825</b> over 65 weeks · <b>2,015</b> over 78 weeks · <b>314</b> over 2 years</li>
+          <li><b>1,981,844</b> new pathways started in September alone</li>
+        </ul>
+        <p class="src">Source: NHS England RTT statistics, Sep 2026. CareFlow link: Scheduling Agent + cross-trust earliest-slot search.</p>
+      </article>
+
+      <article class="dataset">
+        <div class="d-head"><span class="tag">A&amp;E · Emergency care</span><span class="period">Oct 2026</span></div>
+        <div class="big">2,500,999 <small>attendances</small></div>
+        <p>A record month for October, <b>+4.2%</b> on Oct 2025. <b>556,247</b> emergency admissions in the month.</p>
+        <div class="perf" aria-label="74 percent within 4 hours against a 95 percent standard">
+          <div class="perf-row"><span>Admitted / transferred / discharged in 4 hrs</span><span>74.0% · Standard 95%</span></div>
+          <div class="track"><div class="fill" style="width:74%"></div><span class="target-mark" style="left:95%" title="95% standard"></span></div>
+          <div class="perf-note">Down from 74.4% in September. No major (Type 1) trust met the 95% standard.</div>
+        </div>
+        <ul>
+          <li><b>57,840</b> waited 12+ hours from decision to admit to a bed</li>
+          <li><b>142,908</b> waited 4+ hours from decision to admit</li>
+          <li><b>3,558 patients a day</b> received corridor care (2,718 in A&amp;E) — highest since counting began in May 2026</li>
+        </ul>
+        <p class="src">Source: NHS England A&amp;E Attendances &amp; Emergency Admissions, Oct 2026. CareFlow link: A&amp;E Flow Agent + 4-hour clock tracker.</p>
+      </article>
+
+      <article class="dataset">
+        <div class="d-head"><span class="tag">Diagnostics · DM01</span><span class="period">Sep 2026</span></div>
+        <div class="big">1,874,900 <small>waiting for a test</small></div>
+        <p>Waiting for 1 of 15 key tests (MRI, CT, ultrasound, endoscopy, audiology &amp; more) — <b>144,200 more</b> than a year earlier. <b>2,648,800</b> tests were carried out in September. Median wait 2.7 weeks.</p>
+        <div class="perf" aria-label="22.6 percent waited 6 weeks or more against a standard of no more than 1 percent">
+          <div class="perf-row"><span>Waited 6+ weeks</span><span>22.6% · Standard ≤1%</span></div>
+          <div class="track"><div class="fill" style="width:22.6%"></div><span class="target-mark" style="left:4%" title="1% standard"></span></div>
+          <div class="perf-note"><b>423,000 people</b> had waited 6+ weeks. The 1% standard was last met in Nov 2013.</div>
+        </div>
+        <ul>
+          <li>Sleep studies <b>35.2%</b> · Colonoscopy <b>29.5%</b> · Gastroscopy <b>28.1%</b> waited 6+ weeks</li>
+          <li>MRI: ~376,400 waiting, <b>19.6%</b> at 6+ weeks · CT: <b>9.7%</b> at 6+ weeks</li>
+        </ul>
+        <p class="src">Source: NHS England Diagnostic Waiting Times &amp; Activity (DM01), Sep 2026. CareFlow link: Diagnostics Agent + parallel booking.</p>
+      </article>
+
+      <article class="dataset">
+        <div class="d-head"><span class="tag">Cancer waiting times</span><span class="period">Sep 2026</span></div>
+        <div class="big">70.7% <small>treated in 62 days</small></div>
+        <p>Started first treatment within 62 days of an urgent referral — down from 71.9% in August. The 85% standard has not been met since Dec 2015.</p>
+        <div class="perf" aria-label="70.7 percent within 62 days against an 85 percent standard">
+          <div class="perf-row"><span>62-day referral → treatment</span><span>70.7% · Standard 85%</span></div>
+          <div class="track"><div class="fill mid" style="width:70.7%"></div><span class="target-mark" style="left:85%" title="85% standard"></span></div>
+          <div class="perf-note">30,522 treatments counted on this pathway in September; ~1,500 people (8.7%) waited over 104 days.</div>
+        </div>
+        <ul>
+          <li><b>28-day Faster Diagnosis: 76.2%</b> told if they have cancer (300,367 people) · Standard 80%</li>
+          <li><b>31-day decision → treatment: 91.5%</b> · Standard 96% (not met since Dec 2020)</li>
+        </ul>
+        <p class="src">Source: NHS England Cancer Waiting Times, Sep 2026. CareFlow link: 2-week / 62-day pathway tracker in Diagnostics Agent.</p>
+      </article>
+
+      <article class="dataset">
+        <div class="d-head"><span class="tag">Ambulances · AQI</span><span class="period">Oct 2026</span></div>
+        <div class="big">32m 45s <small>Category 2 mean</small></div>
+        <p>Emergency calls such as stroke and chest pain. Ambulance services handled a record <b>~28,000 incidents a day</b> in October.</p>
+        <div class="perf" aria-label="Category 2 mean 32 minutes 45 seconds against an 18 minute standard">
+          <div class="perf-row"><span>Cat 2 mean vs 18-min standard</span><span>32:45 · Standard 18:00</span></div>
+          <div class="track"><div class="fill" style="width:100%"></div><span class="target-mark" style="left:55%" title="18 minute standard"></span></div>
+          <div class="perf-note">Nearly double the standard. The 2026/27 planning target is a 25-minute average for the year.</div>
+        </div>
+        <ul>
+          <li><b>Category 1 (life-threatening): 7m 59s</b> mean · Standard 7m 00s · 90th centile 14m 25s</li>
+          <li><b>Category 3: 2h 07m</b> mean · 90th centile 5h 02m (standard: 90% in 2 hrs)</li>
+          <li><b>28.7%</b> of handovers to A&amp;E took over 30 minutes</li>
+        </ul>
+        <p class="src">Source: NHS England Ambulance Quality Indicators, Oct 2026. CareFlow link: Ambulance &amp; transport skills + handover delay alerts.</p>
+      </article>
+
+      <article class="dataset">
+        <div class="d-head"><span class="tag">Beds &amp; flow</span><span class="period">Q2 2026/27 · Oct 2026</span></div>
+        <div class="big">95.2% <small>adult G&amp;A occupancy</small></div>
+        <p>Adult general &amp; acute beds occupied (overall G&amp;A: <b>93.7%</b>) — well above the ~85% level hospitals plan for safe flow. September's adult acute average was 94.9%.</p>
+        <div class="perf" aria-label="Adult general and acute bed occupancy 95.2 percent">
+          <div class="perf-row"><span>Adult G&amp;A occupancy</span><span>95.2%</span></div>
+          <div class="track"><div class="fill" style="width:95.2%"></div><span class="target-mark" style="left:85%" title="85% safe-flow reference"></span></div>
+          <div class="perf-note">Black tick = 85% safe-flow reference. Above it, A&amp;E queues and handover delays build quickly.</div>
+        </div>
+        <ul>
+          <li><b>13,600+ patients a day</b> in September occupied a bed despite being medically fit for discharge</li>
+          <li>Quarterly KH03 bed availability &amp; occupancy for Q2 2026/27 published 19 Nov 2026</li>
+        </ul>
+        <p class="src">Source: NHS England Integrated Performance Report, Nov 2026 &amp; KH03 Q2 2026/27. CareFlow link: Capacity + Discharge Agents.</p>
+      </article>
+    </div>
+
+    <div class="card chart-box" style="margin-top:16px">
+      <h3>Every headline standard is being missed — in one picture</h3>
+      <p class="sub">Actual performance (bar) against the NHS standard (black tick) for the latest published month of each dataset above. Diagnostics is shown inverted: lower is better, standard is ≤1% waiting 6+ weeks.</p>
+      <div id="chartStandards"></div>
+    </div>
+
+    <div class="kv-rows">
+      <div class="card">
+        <span class="tag">RTT by region · Sep 2026</span>
+        <h3 style="margin:8px 0 4px;font-size:1.08rem">Where the planned-care wait is longest</h3>
+        <p style="color:var(--muted);font-size:.88rem;margin:0 0 6px">Pathways waiting, share within 18 weeks and median wait, by NHS England region (commissioner-based; England totals include estimates for six trusts that did not submit September data, plus 131,478 nationally-commissioned pathways).</p>
+        <ul class="mini-list">
+          <li><span>London</span><span class="v">1,165,302 · 68.7% · 11.6 wks</span></li>
+          <li><span>North East &amp; Yorkshire</span><span class="v">961,584 · 68.3% · 11.4 wks</span></li>
+          <li><span>South West</span><span class="v">589,239 · 67.7% · 11.7 wks</span></li>
+          <li><span>Midlands</span><span class="v">1,221,121 · 65.2% · 12.4 wks</span></li>
+          <li><span><b>England</b></span><span class="v">7.4m · 65.8% · 12.2 wks</span><span class="sub">East of England has the longest waits nationally; London and the North East &amp; Yorkshire the shortest. 116,353 people nationally had waited over 52 weeks.</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">RTT by specialty · Sep 2026</span>
+        <h3 style="margin:8px 0 4px;font-size:1.08rem">The biggest queues are orthopaedics, eyes and ENT</h3>
+        <p style="color:var(--muted);font-size:.88rem;margin:0 0 6px">Pathways waiting and share seen within 18 weeks for the largest specialties — exactly the queues CareFlow's cross-trust slot search is designed to shorten.</p>
+        <ul class="mini-list">
+          <li><span>Trauma &amp; orthopaedics</span><span class="v">837,676 · 61.2%</span></li>
+          <li><span>Ophthalmology (eyes)</span><span class="v">620,551 · 72.8%</span></li>
+          <li><span>Gynaecology</span><span class="v">579,777 · 60.1%</span></li>
+          <li><span>Ear, nose &amp; throat</span><span class="v">577,678 · 57.1%</span></li>
+          <li><span>Dermatology (skin)</span><span class="v">415,741 · 68.8%</span></li>
+          <li><span>General surgery</span><span class="v">386,234 · 63.9%</span></li>
+          <li><span>Cardiology</span><span class="v">355,927 · 68.9%</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <span class="tag">What this connection does — and does not — do</span>
+      <h3 style="margin:8px 0 4px;font-size:1.08rem">Public aggregate stats in. Patient-level data still needs a trust pilot.</h3>
+      <p style="color:var(--muted);margin:0">The six datasets above now drive this prototype's problem framing, pilot measures and agent priorities with real figures instead of invented ones. They update monthly, not in real time, and they describe England as a whole — they cannot tell an individual patient their wait, find a free bed, or book a slot. That patient-level step still needs GP Connect / FHIR via the NHS Spine, HSCN access, a data-sharing agreement, a DPIA and DCB0129 / DCB0160 safety cases with a partner trust, using NHS test environments first.</p>
+      <div class="uses">
+        <div><b>RTT 7.4m → Scheduling Agent</b><span>Cross-trust earliest-slot search is measured against the 18-week standard and the 12.2-week median.</span></div>
+        <div><b>A&amp;E 74.0% → A&amp;E Flow Agent</b><span>4-hour clock, 12-hour bed-wait and corridor-care figures set the Phase 1 pilot baselines.</span></div>
+        <div><b>Diagnostics 22.6% → Diagnostics Agent</b><span>6-week clock breaches by test type prioritise parallel booking, starting with sleep studies and endoscopy.</span></div>
+        <div><b>Cancer 70.7% → Pathway tracker</b><span>28 / 31 / 62-day performance is the template for CareFlow's protected cancer-pathway skills.</span></div>
+        <div><b>Ambulance 32:45 → Transport skills</b><span>Cat 2 times and 30-minute handover breaches drive the handover-delay alert design.</span></div>
+        <div><b>Beds 95.2% → Capacity &amp; Discharge</b><span>Occupancy and the 13,600 fit-for-discharge patients a day size the discharge-from-day-one work.</span></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px" id="live-sources">
+      <span class="tag">Sources &amp; definitions</span>
+      <h3 style="margin:8px 0 4px;font-size:1.08rem">Where every figure above comes from</h3>
+      <p style="color:var(--muted);margin:0 0 8px">All figures are NHS England official statistics for England only, published under the Open Government Licence v3.0 and fetched for this snapshot on 29 November 2026. RTT counts pathways, not people; A&amp;E 4-hour performance covers all A&amp;E types unless stated; diagnostics covers the 15 DM01 tests; cancer figures for September 2026 are provisional. Analysis pages below reproduce the NHS England releases and were used to cross-check each number against at least two sources.</p>
+      <ul class="sources">
+        <li>NHS England RTT, A&amp;E, diagnostics &amp; cancer releases, published 12 Nov 2026 — summarised with regional breakdowns: <a href="https://britonnews.co.uk/public-services/nhs-waiting-times-by-region/">britonnews.co.uk — NHS waiting times by region</a> · <a href="https://coverwell.uk/news/nhs-waiting-list-september-2026-18-week-standard/">coverwell.uk — NHS waiting list, September 2026</a> · <a href="https://www.mytribeinsurance.co.uk/knowledge/whats-going-on-in-the-nhs">mytribeinsurance.co.uk — What's going on in the NHS?</a></li>
+        <li>Nuffield Trust NHS performance dashboard (extracts NHS England's monthly publication): <a href="https://www.nuffieldtrust.org.uk/qualitywatch/nhs-performance-dashboard">nuffieldtrust.org.uk/qualitywatch/nhs-performance-dashboard</a></li>
+        <li>BMA backlog data analysis, updated 12 Nov 2026: <a href="https://www.bma.org.uk/advice-and-support/nhs-delivery-and-workforce/pressures/nhs-backlog-data-analysis?ref=demo.spectralwebservices.com">bma.org.uk — NHS backlog data analysis</a></li>
+        <li>Cancer Research UK analysis of NHS England cancer waiting times, Sep 2026: <a href="https://news.cancerresearchuk.org/2026/11/16/cancer-waiting-times-latest-updates-and-analysis/">news.cancerresearchuk.org — Cancer waiting times: latest updates</a></li>
+        <li>Diagnostic breakdown by test (DM01, Sep 2026): <a href="https://www.more-health.co.uk/blog/nhs-diagnostic-test-waiting-times-2026">more-health.co.uk — NHS diagnostic test waiting times</a></li>
+        <li>Ambulance Quality Indicators by service, Oct 2026: <a href="https://hospitalcheck.co.uk/ambulance">hospitalcheck.co.uk/ambulance</a></li>
+        <li>Beds: <a href="https://www.gov.uk/government/statistics/bed-availability-and-occupancy-data-for-q2-202627">GOV.UK — Bed availability and occupancy data for Q2 2026/27</a> · <a href="https://www.england.nhs.uk/statistics/statistical-work-areas/bed-availability-and-occupancy/bed-availability-and-occupancy-kh03/">NHS England — Bed Availability and Occupancy (KH03)</a> · Occupancy and delayed-discharge summary: <a href="https://www.pharmacy.biz/nhs-waiting-list-emergency-care-pressure/">pharmacy.biz — NHS waiting list hits 7.38m as emergency care struggles</a></li>
+      </ul>
+      <p style="color:var(--muted);margin:8px 0 0;font-size:.85rem">Refresh path: NHS England publishes this bundle monthly (normally the second Thursday). Rebuilding this page re-fetches and re-bakes the snapshot — the page itself never calls an external API when opened.</p>
+    </div>
+  </section>
+
+  <!-- ================= CONSOLE ================= -->
+  <section id="console" aria-labelledby="console-h">
+    <div class="sec-head">
+      <h2 id="console-h">Prototype console — run a patient journey</h2>
+      <p>Pick a scenario (or describe symptoms), optionally inject a failure, then run. The orchestrator plans the journey, calls specialist agents and skills in order, scores its confidence at every step, and the Safety Agent checks each action before it happens. Failures are recovered live — and written to the error log below.</p>
+    </div>
+    <div class="console-grid">
+      <div class="card">
+        <span class="tag">Patient request</span>
+        <label class="flabel" for="scen-label" id="scen-label">Scenario presets</label>
+        <div class="scen-row" role="group" aria-labelledby="scen-label" id="scenRow"></div>
+
+        <label class="flabel" for="symptoms">Symptoms / reason for contact</label>
+        <textarea id="symptoms"></textarea>
+
+        <label class="flabel" for="ageGroup">Age group</label>
+        <select id="ageGroup">
+          <option>Adult (18–64)</option>
+          <option>Older adult (65+)</option>
+          <option>Child (2–11)</option>
+          <option>Young person (12–17)</option>
+        </select>
+
+        <label class="flabel" for="channel">Contact channel</label>
+        <select id="channel">
+          <option>NHS App</option>
+          <option>Phone — 111 / GP reception</option>
+          <option>GP e-consult form</option>
+          <option>Walk-in — A&amp;E reception</option>
+        </select>
+
+        <div class="fail-box">
+          <h3>⚠ Inject a failure (error-handling test)</h3>
+          <p>Prototype skeleton test hooks — switch one on and watch the recovery path fire.</p>
+          <label class="switch"><input type="checkbox" id="failEpr"><span>EPR system unavailable<small>Diagnostics write fails → cached slots + queued write-back</small></span></label>
+          <label class="switch"><input type="checkbox" id="failSlot"><span>Slot taken mid-booking<small>Scheduling conflict → next nearest trust offered automatically</small></span></label>
+          <label class="switch"><input type="checkbox" id="failConf"><span>Low triage confidence<small>LLM confidence drops below 85% → journey pauses, clinician escalation</small></span></label>
+        </div>
+
+        <div class="run-row">
+          <button class="btn btn-primary" id="runBtn" type="button">Run journey →</button>
+          <button class="btn btn-plain" id="resetBtn" type="button">Reset</button>
+        </div>
+        <div class="session-strip" aria-label="This session">
+          <span class="pill">Journeys run: <b id="sessJourneys">0</b></span>
+          <span class="pill">Errors caught: <b id="sessErrors">0</b></span>
+          <span class="pill">Auto-recovered: <b id="sessRecovered">0</b></span>
+          <span class="pill">Escalated: <b id="sessEscalated">0</b></span>
+        </div>
+      </div>
+
+      <div class="card" aria-live="polite">
+        <div class="trace-head">
+          <span class="tag">Orchestrator trace</span>
+          <span class="live-badge" id="liveBadge">Idle — waiting for a request</span>
+        </div>
+        <div class="empty-state" id="emptyState">
+          <b>No journey running yet</b>
+          Choose a scenario on the left and press <b style="display:inline">Run journey</b>. You will see each agent work in order — intake, triage, safety, scheduling, diagnostics, capacity and communication — with the skill used and a confidence score for every step.
+        </div>
+        <div id="steps"></div>
+        <div class="decision" id="decision" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ARCHITECTURE ================= -->
+  <section id="architecture" aria-labelledby="arch-h">
+    <div class="sec-head">
+      <h2 id="arch-h">Architecture — one orchestrator, eight agents</h2>
+      <p>The core LLM is UK-hosted, fine-tuned on NHS pathways, NICE guidance and NHS 111 / GP triage protocols, with retrieval from live NHS sources. It plans, reasons and explains — but never acts alone on clinical risk. Select an agent to filter the skill catalogue to the groups it owns.</p>
+    </div>
+    <div class="orch">
+      <span class="tag">Core LLM + Planner</span>
+      <h3>Orchestrator Agent</h3>
+      <p>Takes one patient request, breaks it into tasks, picks the right specialist agents and skills, checks every result, enforces the 85% confidence gate, and hands over to a human when confidence is low. Every step is written back to the EPR in FHIR R4 format.</p>
+    </div>
+    <div class="agent-grid" id="agentGrid"></div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section id="skills" aria-labelledby="skills-h">
+    <div class="sec-head">
+      <h2 id="skills-h">The 330-skill catalogue</h2>
+      <p>Twelve groups, owned by the eight agents. This skeleton ships the full group structure with representative skills in each group — expand a group to see them. Search filters across groups and skill names.</p>
+    </div>
+    <div class="skills-tools">
+      <label class="sr-only" for="skillSearch">Search skills</label>
+      <input type="text" id="skillSearch" placeholder="Search skills or groups — try “sepsis”, “bed”, “interpreter”…" />
+      <span class="total-badge" id="totalBadge">330 skills · 12 groups</span>
+    </div>
+    <p id="skillFilterNote" style="color:var(--muted);font-size:.9rem;margin:0 0 12px" hidden></p>
+    <div class="skill-grid" id="skillGrid"></div>
+  </section>
+
+  <!-- ================= JOURNEY ================= -->
+  <section id="journey" aria-labelledby="journey-h">
+    <div class="sec-head">
+      <h2 id="journey-h">The ten-step patient journey</h2>
+      <p>One journey, first contact to confirmed follow-up. Select a step to see what happens, which agents run, and where the wait is removed.</p>
+    </div>
+    <div class="journey">
+      <div id="journeyList"></div>
+      <div class="card jdetail" id="journeyDetail"></div>
+    </div>
+  </section>
+
+  <!-- ================= ERRORS ================= -->
+  <section id="errors" aria-labelledby="errors-h">
+    <div class="sec-head">
+      <h2 id="errors-h">Error handling &amp; error analysis</h2>
+      <p>Built in, not bolted on. Every one of the 330 skills runs inside the same five-layer guardrail, and every error or near-miss is logged in a standard format and fed into a weekly learning loop.</p>
+    </div>
+    <div class="layers">
+      <div class="layer l1"><span class="ln">Layer 1</span><h3>Prevent</h3><p>Validation before action: NHS number format, slot still free, allergy &amp; interaction check, clinician rules — bad actions never start.</p></div>
+      <div class="layer l2"><span class="ln">Layer 2</span><h3>Detect</h3><p>Confidence scoring, cross-checks and anomaly detection on every step. Below 85% confidence on triage or booking, the skill stops itself.</p></div>
+      <div class="layer l3"><span class="ln">Layer 3</span><h3>Contain</h3><p>No silent failure. A failed booking is held, not lost; a wrong referral is quarantined; no patient message leaves without Safety Agent approval.</p></div>
+      <div class="layer l4"><span class="ln">Layer 4</span><h3>Recover</h3><p>One automatic retry for timeouts, then fallbacks: EPR down → cached slots + queued write; LLM unsure → rules-based NHS Pathways; trust full → next nearest trust.</p></div>
+      <div class="layer l5"><span class="ln">Layer 5</span><h3>Escalate</h3><p>Four levels: auto-fix → agent retry with another skill → human clinician/admin in under 5 minutes for urgent cases → full safe-stop with on-call alert.</p></div>
+    </div>
+
+    <div class="tax" aria-label="Error taxonomy">
+      <div><b>Data errors</b><span>Wrong / missing NHS number, duplicate record, stale slot data, incomplete referral.</span></div>
+      <div><b>Model errors</b><span>Low-confidence triage, missed red flag, wrong pathway suggestion, biased routing.</span></div>
+      <div><b>Integration errors</b><span>EPR / Spine timeout, FHIR write failure, rota or bed feed outage.</span></div>
+      <div><b>Scheduling errors</b><span>Double-booking, slot taken mid-booking, overbooking guard breach.</span></div>
+      <div><b>Communication errors</b><span>Message not delivered, wrong language / format, update sent to wrong contact.</span></div>
+      <div><b>Safety blocks</b><span>Action stopped by the Safety Agent — counted as a success of the guardrail, reviewed as a near-miss.</span></div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <span class="tag">Live error log</span>
+        <h3 style="margin:8px 0 4px;font-size:1.08rem">This session + seeded prototype entries</h3>
+        <p style="color:var(--muted);font-size:.88rem;margin:0 0 8px">Run a journey in the console with a failure injected — its error, recovery and escalation land here in the standard log format. Entries are held in memory for this session only.</p>
+        <div class="log-scroll">
+          <table class="log">
+            <thead><tr><th>Code</th><th>What happened</th><th>Severity</th><th>Outcome</th></tr></thead>
+            <tbody id="logBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div class="card chart-box">
+          <h3>Errors per 1,000 journeys, by category</h3>
+          <p class="sub">Illustrative prototype sample dataset (fixed at build) — shows the analysis format, not NHS operational data.</p>
+          <div id="chartErrors"></div>
+        </div>
+        <div class="card chart-box" style="margin-top:16px">
+          <h3>How errors resolve</h3>
+          <p class="sub">Same prototype sample: <span id="recoverySummary"></span></p>
+          <div id="chartRecovery"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <span class="tag">Weekly learning loop</span>
+      <h3 style="margin:8px 0 4px;font-size:1.08rem">How CareFlow gets safer — and faster — every week</h3>
+      <p style="color:var(--muted);margin:0">Root-cause analysis on all serious errors and a sample of near-misses → error rate per 1,000 journeys, time-to-detect and time-to-recover → bias analysis by age, ethnicity, language, disability and postcode → skill-level report naming which of the 330 skills fail most and why (bad data, bad prompt, bad integration or bad rule) → fix, re-test on past cases, release only after Safety Agent sign-off.</p>
+      <div class="loop" aria-label="Learning loop steps">
+        <span class="node">Log every error &amp; near-miss</span><span class="arr">→</span>
+        <span class="node">Root-cause analysis</span><span class="arr">→</span>
+        <span class="node">Bias &amp; skill-level report</span><span class="arr">→</span>
+        <span class="node">Fix in change log</span><span class="arr">→</span>
+        <span class="node">Re-test on past cases</span><span class="arr">→</span>
+        <span class="node">Safety sign-off → release</span>
+      </div>
+      <p style="color:var(--muted);font-size:.9rem;margin:12px 0 0">Example of what the loop catches: ENT referrals failing 12% of the time because intake photos are missing — so the intake skill is fixed, rather than simply booking more clinics.</p>
+    </div>
+  </section>
+
+  <!-- ================= PILOT ================= -->
+  <section id="pilot" aria-labelledby="pilot-h">
+    <div class="sec-head">
+      <h2 id="pilot-h">Pilot plan &amp; governance</h2>
+      <p>Deliberately narrow first: prove the wait-time effect in one trust before scaling. Pilot baselines are the connected public figures above — RTT 65.8% within 18 weeks, A&amp;E 74.0% within 4 hours, adult bed occupancy 95.2% (NHS England, Sep / Oct 2026) — so any improvement is measured against the real published starting point, not a prototype estimate.</p>
+    </div>
+    <div class="pilot-grid">
+      <div class="phase"><span class="when">Phase 1 · Months 1–3</span><h3>One trust: GP + A&amp;E + discharge</h3><p>Intake, triage, scheduling, A&amp;E flow and discharge agents live. Human-in-the-loop on every clinical decision.</p><ul><li>Median wait &amp; 4-hour A&amp;E performance</li><li>DNA (did-not-attend) rate</li><li>Ambulance handover time</li></ul></div>
+      <div class="phase"><span class="when">Phase 2 · Months 4–6</span><h3>Add diagnostics &amp; elective</h3><p>Diagnostics and capacity agents join; parallel test booking and waiting-list validation across the trust.</p><ul><li>% within 18 weeks (RTT)</li><li>6-week diagnostic clock breaches</li><li>Bed occupancy &amp; delayed discharges</li></ul></div>
+      <div class="phase"><span class="when">Phase 3 · Month 7+</span><h3>Scale across trusts</h3><p>Cross-trust earliest-slot search, winter surge planning and the full 330-skill catalogue in production.</p><ul><li>Slot utilisation across trusts</li><li>Error rate per 1,000 journeys</li><li>Bias audit across patient groups</li></ul></div>
+    </div>
+    <div class="kv">
+      <div class="card">
+        <span class="tag">Tech skeleton</span>
+        <ul>
+          <li><b>Agents:</b> Python + LangGraph orchestration</li>
+          <li><b>Model:</b> UK-hosted LLM, fine-tuned on NHS pathways &amp; NICE guidance, retrieval-grounded</li>
+          <li><b>Interoperability:</b> FHIR R4 / HL7, NHS Spine, EPR write-back on every step</li>
+          <li><b>Data:</b> UK-hosted store, role-based access, full audit trail per action</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">Safety &amp; compliance</span>
+        <ul>
+          <li><b>Clinical safety:</b> DCB0129 / DCB0160 safety cases; MHRA review if classified as medical software</li>
+          <li><b>Privacy:</b> Full DPIA, UK GDPR, consent captured at intake and auditable</li>
+          <li><b>Human control:</b> Clinicians decide; CareFlow routes, books, tracks and explains</li>
+          <li><b>Equity:</b> Bias analysis is a release gate, not a report that sits in a drawer</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>CareFlow NHS — prototype skeleton v0.2.</b> This page is a working front-end prototype: the console simulates the orchestrator, agents, skills and error handling in your browser. It is not a clinical system and holds no patient data. The waiting-time, A&amp;E, diagnostic, cancer, ambulance and bed figures in the hero and the Live NHS stats section are real public NHS England statistics (England only, latest releases published 12 &amp; 19 November 2026, snapshot fetched 29 November 2026) as sourced in that section; all journey, slot, error-rate and timing data shown in the console and the error-analysis charts is simulated for demonstration. Patient-level NHS data (records, beds, slots, EPR) is not connected — that requires a partner-trust pilot via GP Connect / FHIR as described above.</p>
+  </footer>
+</div>
+
+<script>
+/* ============================================================
+   CareFlow prototype skeleton — in-memory simulation only.
+   No data leaves the page; nothing is stored.
+   ============================================================ */
+
+/* ---------- Agents ---------- */
+var AGENTS = [
+  {id:"triage", n:1, name:"Triage Agent", desc:"Urgency, red flags and the right service — GP, UTC, A&E, pharmacy, mental health or self-care.", owns:"Triage & clinical navigation"},
+  {id:"scheduling", n:2, name:"Scheduling Agent", desc:"Finds the earliest suitable GP, clinic, theatre and diagnostics slots — across trusts, not just the local one.", owns:"GP & primary care"},
+  {id:"aeflow", n:3, name:"A&E Flow Agent", desc:"Arrival streaming, cubicle allocation and the 4-hour clock — alerting staff before a breach, not after.", owns:"A&E & emergency"},
+  {id:"capacity", n:4, name:"Capacity Agent", desc:"Beds, staff and theatres watched live, with demand forecast by hour and day so blockages are pre-empted.", owns:"Beds, wards & discharge · Staffing"},
+  {id:"discharge", n:5, name:"Discharge Agent", desc:"Starts discharge planning on admission: meds, transport, home care and follow-up ready on the day.", owns:"Discharge & pharmacy-to-take-home"},
+  {id:"diagnostics", n:6, name:"Diagnostics Agent", desc:"Orders tests, matches MRI / CT / ultrasound slots and books in parallel instead of one after another.", owns:"Diagnostics & referrals"},
+  {id:"comms", n:7, name:"Communications Agent", desc:"Plain-English updates in the patient's language and format: “You are 3rd in queue, expected 40 minutes.”", owns:"Communication & access"},
+  {id:"safety", n:8, name:"Safety Agent", desc:"Checks every action by every agent before it happens. Can veto, quarantine and force a safe-stop.", owns:"Safety, compliance & audit"}
+];
+
+/* ---------- Skill catalogue (representative skills per group; counts are the full catalogue) ---------- */
+var SKILL_GROUPS = [
+  {name:"Intake & identity", count:35, owner:"Orchestrator · Safety Agent", skills:["NHS number validation","GP registration check","Identity verification","Consent capture & withdrawal","Duplicate record detection & merge","Language & interpreter need","Accessibility need capture","Next-of-kin & carer flag","Safeguarding flag","Vulnerability & frailty flag","Summary Care Record fetch","Digital exclusion check & phone fallback","Document / photo upload validation","Missing-data chase"]},
+  {name:"Triage & clinical navigation", count:30, owner:"Triage Agent", skills:["Structured symptom intake","Red-flag scan (chest pain, sepsis, stroke)","NEWS2 scoring","Mental health crisis routing","Paediatric routing","Pregnancy routing","Falls & frailty risk score","Self-care & pharmacy-first routing","NHS Pathways rules fallback","Confidence scoring & escalation gate"]},
+  {name:"GP & primary care", count:30, owner:"Scheduling Agent", skills:["Same-day slot finder","e-Consult triage & routing","Repeat appointment booking","Long-term condition review recall","Vaccination recall","Blood pressure / health check booking","Cross-practice slot search","DNA-risk reminder & rebooking"]},
+  {name:"A&E & emergency", count:30, owner:"A&E Flow Agent", skills:["Arrival streaming (minors / majors)","4-hour clock tracker & breach alert","Sepsis alert pathway","Chest pain pathway","Minor injuries redirect to UTC / pharmacy","Cubicle allocation","Ambulance handover time tracker","12-hour bed-wait escalation"]},
+  {name:"Beds, wards & discharge", count:25, owner:"Capacity Agent · Discharge Agent", skills:["Live bed finder","Discharge readiness check","Pharmacy-to-take-home tracking","Patient transport booking","Community bed finder","Delayed discharge alert","Discharge planning from admission","Home care package trigger"]},
+  {name:"Diagnostics & referrals", count:25, owner:"Diagnostics Agent", skills:["Test ordering support","6-week diagnostic clock tracker","MRI / CT / ultrasound slot matcher","Referral completeness check","2-week cancer pathway tracker","Results chasing & routing","Parallel test booking","Missing-attachment detection (e.g. referral photos)"]},
+  {name:"Pharmacy & prescriptions", count:20, owner:"Discharge Agent", skills:["Prescription check","Allergy & interaction check","Repeat prescription routing","Discharge meds reconciliation","Pharmacy-first condition routing","Controlled-drug flag"]},
+  {name:"Staffing & capacity", count:25, owner:"Capacity Agent", skills:["Rota gap finder","Locum matcher","Theatre list optimiser","Clinic overbooking guard","Winter surge planner","Sickness-absence impact forecast"]},
+  {name:"Ambulance & transport", count:20, owner:"A&E Flow Agent", skills:["Category 1–4 prioritisation support","Handover delay alert","Non-emergency transport booking","Inter-hospital transfer coordination","Transport eligibility check"]},
+  {name:"Communication & access", count:25, owner:"Communications Agent", skills:["Live queue position & wait estimate","SMS / app / phone updates","Interpreter booking","Easy-read letters","Appointment reminders & rebooking","Results notification in plain English","Carer & next-of-kin updates (with consent)"]},
+  {name:"Forecasting, data & optimisation", count:25, owner:"Capacity Agent · Orchestrator", skills:["Demand forecast by hour / day","No-show (DNA) prediction","Waiting-list validation","Bottleneck finder","Slot utilisation optimiser","Cross-trust earliest-slot search"]},
+  {name:"Safety, compliance & audit", count:40, owner:"Safety Agent", skills:["Pre-action clinical safety check","Consent audit","GDPR / DPIA compliance check","Bias check on routing decisions","Clinician override logger","Full audit trail per action","Near-miss logger","Safe-stop & on-call alert"]}
+];
+
+/* ---------- Scenarios ---------- */
+var SCENARIOS = [
+  {id:"chest", label:"Chest pain", symptoms:"Crushing central chest pain for 20 minutes, sweating, pain spreading to the left arm. Started at rest.", age:"Adult (18–64)",
+   pathway:"A&E — resuscitation / majors, ECG within 10 minutes", slot:"Immediate — streamed on arrival, no queue", wait:"0 min (Category 1 streaming)", conf:96,
+   diag:"ECG + troponin booked in parallel on arrival"},
+  {id:"knee", label:"Persistent knee pain", symptoms:"Right knee pain for 4 months, getting worse, struggling with stairs. No injury, no locking, no fever.", age:"Older adult (65+)",
+   pathway:"GP appointment → MSK physiotherapy + X-ray referral", slot:"GP: tomorrow 09:40 (next nearest practice, 1.2 miles)", wait:"~18 hours to GP (vs 12.2-week median elective wait)", conf:93,
+   diag:"Knee X-ray booked in parallel with physio referral"},
+  {id:"fever", label:"Child with high fever", symptoms:"4-year-old with temperature 39.2°C for 6 hours, drinking less, no rash, breathing normally, alert but miserable.", age:"Child (2–11)",
+   pathway:"Same-day GP / Urgent Treatment Centre", slot:"UTC: today 15:20, 0.8 miles away", wait:"~55 minutes", conf:91,
+   diag:"No diagnostics at triage — clinician review first, safety-netting advice sent"},
+  {id:"mood", label:"Low mood & anxiety", symptoms:"Feeling low and anxious for 6 weeks, poor sleep, struggling at work. No thoughts of harming myself.", age:"Adult (18–64)",
+   pathway:"GP appointment + NHS Talking Therapies self-referral", slot:"GP: Thursday 11:10 (own practice)", wait:"~2 days", conf:89,
+   diag:"Talking Therapies referral sent in parallel with GP booking"},
+  {id:"breath", label:"Breathlessness", symptoms:"Increasing breathlessness over 2 days, wheeze, using inhaler more than usual. Can speak in full sentences.", age:"Adult (18–64)",
+   pathway:"Same-day GP assessment, escalate to A&E if SpO₂ low", slot:"GP: today 16:05 (own practice)", wait:"~1 hour 40 minutes", conf:88,
+   diag:"Peak flow + SpO₂ at appointment; nebuliser pathway on standby"}
+];
+
+/* ---------- Journey steps ---------- */
+var JOURNEY = [
+  {t:"Contact & identity", s:"NHS App, phone or GP", d:"The patient contacts CareFlow through any channel. Identity, GP registration and consent are checked in seconds — duplicates merged, language and accessibility needs captured so nothing has to be repeated later.", pts:["NHS number & GP registration validated","Consent captured and auditable","Language, interpreter and accessibility needs flagged on the record"]},
+  {t:"Triage & routing", s:"LLM + Triage Agent", d:"The LLM and Triage Agent assess urgency together: red-flag scan, NEWS2 where relevant, and a confidence score. The patient is routed to GP, UTC, A&E, pharmacy, mental health services or self-care — the right service first time.", pts:["Red flags override everything else","Below 85% confidence → human clinician decides","Rules-based NHS Pathways fallback if the LLM is unsure"]},
+  {t:"Earliest suitable slot", s:"Scheduling Agent", d:"Instead of the first slot at the patient's own practice, the Scheduling Agent searches across trusts for the earliest suitable slot and offers it with travel time — the single biggest lever on the 18-week wait.", pts:["Cross-trust search, not just local","Slot held while the patient confirms — never double-booked","Overbooking guard protects clinic safety"]},
+  {t:"Live wait updates", s:"Communications Agent", d:"No silent waiting rooms. The patient gets a live wait estimate and updates in their language and format: queue position, expected time, and what to do if symptoms change.", pts:["“You are 3rd in queue, expected 40 minutes”","Safety-netting advice with every update","No-show prediction triggers a reminder + easy rebooking"]},
+  {t:"A&E streaming & 4-hour clock", s:"A&E Flow Agent", d:"On arrival the patient is streamed to minors, majors or resus. The 4-hour clock is tracked per patient and staff are alerted before a breach — while there is still time to act.", pts:["Sepsis and chest-pain pathways auto-triggered","Breach alerts at 3 hours, not 4","Ambulance handover times tracked and escalated"]},
+  {t:"Parallel diagnostics", s:"Diagnostics Agent", d:"Tests are booked in parallel, not one after another: ECG with bloods, X-ray with physio referral. Referral completeness is checked up front so missing photos or results never bounce a referral back weeks later.", pts:["6-week diagnostic clock tracked per test","2-week cancer pathway protected","Incomplete referrals fixed at intake, not at week 6"]},
+  {t:"Bed & capacity watch", s:"Capacity Agent", d:"Beds, staff and theatres are watched live against a demand forecast. Discharge blockages are predicted hours ahead, so a bed is being freed before the patient needs it.", pts:["Live bed finder across wards and community beds","Delayed-discharge alerts to the ward team","Winter surge plans built from forecast demand"]},
+  {t:"Discharge from day one", s:"Discharge Agent", d:"Discharge planning starts on admission, not on the day of discharge: take-home meds reconciled, transport booked, home care triggered, follow-up scheduled.", pts:["Pharmacy-to-take-home tracked like a parcel","Transport and home care booked in parallel","Readiness checked daily, not discovered on the day"]},
+  {t:"Follow-up confirmed", s:"Communications Agent", d:"The patient leaves with follow-up, medication and transport confirmed — in writing, in their language, in an accessible format. Carers are updated with consent.", pts:["Easy-read and translated summaries","Medication changes explained in plain English","Missed follow-up triggers outreach, not a lost patient"]},
+  {t:"Write-back & learning", s:"Orchestrator · Safety Agent", d:"Every step writes back to the EPR in FHIR R4, so the record is complete wherever the patient is seen next. Every error and near-miss from the journey enters the weekly analysis loop.", pts:["FHIR write-back verified — failures queue and retry, never vanish","Full audit trail per action","Errors feed the skill-level improvement report"]}
+];
+
+/* ---------- State ---------- */
+var session = { journeys:0, errors:0, recovered:0, escalated:0 };
+var logEntries = [
+  {code:"ERR-SCH-409", what:"Slot taken mid-booking — Scheduling Agent (seeded prototype entry)", sev:"warn", outcome:"Recovered: next nearest trust offered"},
+  {code:"ERR-DAT-112", what:"Referral missing attachment photo — Diagnostics Agent (seeded prototype entry)", sev:"info", outcome:"Prevented: bounced to intake before submission"},
+  {code:"ERR-MOD-071", what:"Triage confidence 78% on atypical presentation (seeded prototype entry)", sev:"crit", outcome:"Escalated: clinician decided in 4 min"}
+];
+var currentScenario = SCENARIOS[1];
+var running = false;
+
+/* ---------- Helpers ---------- */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function reducedMotion(){ return window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+function wait(ms){ return reducedMotion() ? Promise.resolve() : new Promise(function(r){ setTimeout(r, ms); }); }
+
+/* ---------- Render: scenarios ---------- */
+var scenRow = $("scenRow");
+SCENARIOS.forEach(function(sc){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "scen"; b.textContent = sc.label;
+  b.setAttribute("aria-pressed", sc.id === currentScenario.id ? "true" : "false");
+  b.addEventListener("click", function(){
+    currentScenario = sc;
+    $("symptoms").value = sc.symptoms;
+    $("ageGroup").value = sc.age;
+    Array.prototype.forEach.call(scenRow.children, function(c){ c.setAttribute("aria-pressed","false"); });
+    b.setAttribute("aria-pressed","true");
+  });
+  scenRow.appendChild(b);
+});
+$("symptoms").value = currentScenario.symptoms;
+$("ageGroup").value = currentScenario.age;
+
+/* ---------- Render: agents ---------- */
+var agentGrid = $("agentGrid");
+AGENTS.forEach(function(a){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "agent-card"; b.setAttribute("aria-pressed","false");
+  b.innerHTML = '<span class="num">AGENT ' + a.n + ' / 8</span><h3>' + esc(a.name) + '</h3><p>' + esc(a.desc) + '</p><span class="owns">Owns: ' + esc(a.owns) + '</span>';
+  b.addEventListener("click", function(){
+    var on = b.getAttribute("aria-pressed") === "true";
+    Array.prototype.forEach.call(agentGrid.children, function(c){ c.setAttribute("aria-pressed","false"); });
+    if(on){ clearSkillFilter(); }
+    else { b.setAttribute("aria-pressed","true"); filterSkills("", a.owns); document.getElementById("skills").scrollIntoView({behavior: reducedMotion() ? "auto" : "smooth"}); }
+  });
+  agentGrid.appendChild(b);
+});
+
+/* ---------- Render: skills ---------- */
+var skillGrid = $("skillGrid");
+SKILL_GROUPS.forEach(function(g, gi){
+  var d = document.createElement("details");
+  d.className = "skill-group"; d.dataset.name = (g.name + " " + g.owner + " " + g.skills.join(" ")).toLowerCase(); d.dataset.owner = g.owner;
+  var shown = g.skills.length;
+  d.innerHTML = '<summary><div><h3>' + esc(g.name) + '</h3><span class="owner">' + esc(g.owner) + '</span></div><span class="count">' + g.count + '</span></summary>' +
+    '<ul>' + g.skills.map(function(s){ return "<li>" + esc(s) + "</li>"; }).join("") + '</ul>' +
+    '<p class="more">Showing ' + shown + ' representative skills of ' + g.count + ' in the full catalogue for this group.</p>';
+  if(gi < 2) d.open = true;
+  skillGrid.appendChild(d);
+});
+function filterSkills(q, ownerText){
+  var visible = 0, totalShown = 0;
+  Array.prototype.forEach.call(skillGrid.children, function(d, i){
+    var g = SKILL_GROUPS[i];
+    var matchQ = !q || d.dataset.name.indexOf(q) > -1;
+    var matchO = !ownerText || g.owner.toLowerCase().indexOf(ownerText.toLowerCase().split("·")[0].trim().toLowerCase().replace(" agent","")) > -1 || ownerText.toLowerCase().indexOf(g.name.toLowerCase()) > -1 || g.owner.toLowerCase().indexOf(ownerText.toLowerCase()) > -1;
+    var show = matchQ && matchO;
+    d.classList.toggle("hide", !show);
+    if(show){ visible++; totalShown += g.count; }
+  });
+  var note = $("skillFilterNote");
+  if(q || ownerText){
+    note.hidden = false;
+    note.textContent = visible === 0 ? "No skill groups match — clear the search to see all 12 groups (330 skills)." :
+      "Filtered: " + visible + " of 12 groups · " + totalShown + " of 330 skills. Clear the search or tap the agent again to reset.";
+    $("totalBadge").textContent = totalShown + " of 330 skills · " + visible + " groups";
+  } else {
+    note.hidden = true;
+    $("totalBadge").textContent = "330 skills · 12 groups";
+  }
+}
+function clearSkillFilter(){ $("skillSearch").value = ""; filterSkills("", ""); }
+$("skillSearch").addEventListener("input", function(){ filterSkills(this.value.trim().toLowerCase(), ""); });
+
+/* ---------- Render: journey ---------- */
+var journeyList = $("journeyList");
+JOURNEY.forEach(function(j, i){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "jstep"; b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+  b.innerHTML = '<span class="n">' + (i+1) + '</span><span><b>' + esc(j.t) + '</b><span>' + esc(j.s) + '</span></span>';
+  b.addEventListener("click", function(){
+    Array.prototype.forEach.call(journeyList.children, function(c){ c.setAttribute("aria-pressed","false"); });
+    b.setAttribute("aria-pressed","true"); showJourney(i);
+  });
+  journeyList.appendChild(b);
+});
+function showJourney(i){
+  var j = JOURNEY[i];
+  $("journeyDetail").innerHTML = '<span class="tag">Step ' + (i+1) + ' of 10 · ' + esc(j.s) + '</span><h3 style="margin-top:8px">' + esc(j.t) + '</h3><p>' + esc(j.d) + '</p><ul>' + j.pts.map(function(p){ return "<li>" + esc(p) + "</li>"; }).join("") + "</ul>";
+}
+showJourney(0);
+
+/* ---------- Error log ---------- */
+function renderLog(){
+  $("logBody").innerHTML = logEntries.map(function(e){
+    var cls = e.sev === "crit" ? "crit" : (e.sev === "warn" ? "warn" : "info");
+    var lbl = e.sev === "crit" ? "CRITICAL" : (e.sev === "warn" ? "WARNING" : "INFO");
+    return "<tr><td><b>" + esc(e.code) + "</b></td><td>" + esc(e.what) + '</td><td><span class="sev ' + cls + '">' + lbl + '</span></td><td>' + esc(e.outcome) + "</td></tr>";
+  }).join("");
+}
+function addLog(code, what, sev, outcome){
+  logEntries.unshift({code:code, what:what, sev:sev, outcome:outcome});
+  if(logEntries.length > 14) logEntries.pop();
+  renderLog();
+}
+renderLog();
+
+function updateSession(){
+  $("sessJourneys").textContent = session.journeys;
+  $("sessErrors").textContent = session.errors;
+  $("sessRecovered").textContent = session.recovered;
+  $("sessEscalated").textContent = session.escalated;
+}
+
+/* ---------- Console simulation ---------- */
+function buildSteps(sc, fails){
+  var steps = [
+    {ico:"ID", title:'<span class="agent">Orchestrator</span> · Intake & identity', desc:"NHS number format validated, GP registration confirmed, consent captured, duplicate check passed.", skill:"Skill: NHS number validation · Consent capture", conf:99, status:"Done"},
+    {ico:"TR", title:'<span class="agent">Triage Agent</span> · Urgency & red-flag scan', desc: fails.conf ? "Presentation is atypical — the LLM cannot rule out a red flag and its confidence falls below the 85% safety gate." : "Red-flag scan clear for this pathway. NEWS2 and routing rules agree with the LLM assessment.", skill:"Skill: Red-flag scan · Confidence scoring", conf: fails.conf ? 71 : sc.conf, status:"Done"},
+    {ico:"SF", title:'<span class="agent">Safety Agent</span> · Pre-action check', desc: fails.conf ? "Safety Agent vetoes autonomous booking and holds the journey — nothing proceeds without a clinician." : "Allergy, safeguarding and clinician-rule checks passed. Action approved to proceed.", skill:"Skill: Pre-action clinical safety check", conf:99, status:"Approved"},
+    {ico:"SC", title:'<span class="agent">Scheduling Agent</span> · Earliest suitable slot', desc: fails.slot ? "First-choice slot was taken mid-booking by another practice (scheduling conflict detected)." : "Cross-trust search complete. Earliest suitable slot held for this patient — no double-booking.", skill:"Skill: Cross-trust earliest-slot search", conf:94, status:"Booked"},
+    {ico:"DG", title:'<span class="agent">Diagnostics Agent</span> · Tests & referrals', desc: fails.epr ? "EPR write timed out (integration error). Referral content is complete and held safely." : sc.diag + ". Referral completeness check passed.", skill:"Skill: Referral completeness check · Parallel booking", conf:92, status:"Booked"},
+    {ico:"CP", title:'<span class="agent">Capacity Agent</span> · Beds, staff & flow watch', desc:"Demand forecast checked for the chosen service; no capacity block predicted. 4-hour / 18-week clocks started and tracked.", skill:"Skill: Demand forecast · Clock tracker", conf:90, status:"Tracking"},
+    {ico:"CM", title:'<span class="agent">Communications Agent</span> · Patient update', desc:"Plain-English confirmation prepared with wait estimate, location and safety-netting advice. Safety Agent approved the message before sending.", skill:"Skill: Live wait estimate · Plain-English updates", conf:97, status:"Sent"}
+  ];
+  return steps;
+}
+
+function renderSteps(steps){
+  $("steps").innerHTML = steps.map(function(s, i){
+    return '<div class="step" id="step' + i + '"><div class="ico">' + s.ico + '</div><div><h4>' + s.title + '</h4><p>' + esc(s.desc) + '</p><span class="skill">' + esc(s.skill) + '</span><div class="conf" hidden><i style="width:0%"></i></div><span class="conf-note" hidden></span></div><div class="status"></div></div>';
+  }).join("");
+}
+
+async function runJourney(){
+  if(running) return;
+  running = true;
+  $("runBtn").disabled = true;
+  $("emptyState").style.display = "none";
+  $("decision").className = "decision"; $("decision").innerHTML = "";
+  var fails = { epr: $("failEpr").checked, slot: $("failSlot").checked, conf: $("failConf").checked };
+  var sc = currentScenario;
+  /* If the user edited the text away from the preset, keep the preset pathway but note free text */
+  var steps = buildSteps(sc, fails);
+  renderSteps(steps);
+  $("liveBadge").textContent = "● Running — orchestrator planning…";
+  $("liveBadge").className = "live-badge on";
+  session.journeys++; updateSession();
+  var escalated = false;
+
+  for(var i = 0; i < steps.length; i++){
+    var el = $("step" + i), s = steps[i];
+    el.classList.add("active");
+    el.querySelector(".status").textContent = "Working…";
+    await wait(650);
+
+    /* --- failure handling per step --- */
+    if(i === 1 && fails.conf){
+      el.classList.remove("active"); el.classList.add("escalated");
+      el.querySelector(".status").textContent = "⛔ Escalated";
+      el.querySelector(".conf").hidden = false; el.querySelector(".conf i").style.width = "71%";
+      el.parentNode.querySelectorAll(".conf")[1].classList.add("low");
+      el.querySelector(".conf-note").hidden = false;
+      el.querySelector(".conf-note").textContent = "Confidence 71% — below the 85% gate. Journey paused at Layer 2 (Detect).";
+      session.errors++; session.escalated++; escalated = true;
+      addLog("ERR-MOD-071", "Triage confidence 71% (< 85% gate) — " + sc.label + " journey, this session", "crit", "Escalated: clinician review within 5 min (Level 3)");
+      updateSession();
+      /* remaining steps marked held */
+      for(var j = i + 1; j < steps.length; j++){
+        var held = $("step" + j);
+        held.classList.add("active"); held.style.opacity = ".45";
+        held.querySelector(".status").textContent = "Held";
+        held.querySelector("p").textContent = "Held by the Safety Agent pending clinician decision — no booking, message or referral is sent autonomously.";
+      }
+      break;
+    }
+    if(i === 3 && fails.slot){
+      el.classList.remove("active"); el.classList.add("failed");
+      el.querySelector(".status").textContent = "✕ Conflict";
+      await wait(600);
+      el.classList.remove("failed"); el.classList.add("recovered");
+      el.querySelector(".status").textContent = "↻ Recovered";
+      el.querySelector("p").textContent = "Conflict contained: the held request was not lost. Recovery (Layer 4): next nearest trust slot found and booked automatically, patient re-notified.";
+      session.errors++; session.recovered++;
+      addLog("ERR-SCH-409", "Slot taken mid-booking — Scheduling Agent, this session", "warn", "Auto-recovered: next nearest trust booked (Layer 4)");
+      updateSession();
+    }
+    else if(i === 4 && fails.epr){
+      el.classList.remove("active"); el.classList.add("failed");
+      el.querySelector(".status").textContent = "✕ EPR timeout";
+      await wait(600);
+      el.classList.remove("failed"); el.classList.add("recovered");
+      el.querySelector(".status").textContent = "↻ Recovered";
+      el.querySelector("p").textContent = "EPR unavailable contained: booking proceeds from the cached slot list and the FHIR write is queued for retry — it cannot vanish. Clinician view shows “write pending”.";
+      session.errors++; session.recovered++;
+      addLog("ERR-INT-503", "EPR write timeout — Diagnostics Agent, this session", "warn", "Auto-recovered: cached slots + queued FHIR write (Layer 4)");
+      updateSession();
+    }
+    else {
+      el.classList.remove("active"); el.classList.add("done");
+      el.querySelector(".status").textContent = "✓ " + s.status;
+    }
+    var confBox = el.querySelector(".conf"), confBar = el.querySelector(".conf i"), confNote = el.querySelector(".conf-note");
+    confBox.hidden = false; confBar.style.width = s.conf + "%";
+    if(s.conf < 85) confBox.classList.add("low");
+    confNote.hidden = false; confNote.textContent = "Confidence " + s.conf + "%";
+    await wait(250);
+  }
+
+  var dec = $("decision");
+  dec.classList.add("show");
+  if(escalated){
+    dec.classList.add("stop");
+    dec.innerHTML = "<h3>⛔ Journey paused — handed to a human clinician</h3><p style='margin:0'>This is the guardrail working as designed: CareFlow would rather stop than guess. The full context — symptoms, LLM reasoning, confidence trace — is passed to the clinician, who decides within 5 minutes for urgent cases. The patient is told a clinician is reviewing, never left in silence.</p><dl><div><dt>Pathway</dt><dd>Clinician review (Level 3 escalation)</dd></div><div><dt>Response target</dt><dd>&lt; 5 minutes</dd></div><div><dt>Patient told</dt><dd>Yes — “a clinician is reviewing your case”</dd></div><div><dt>Logged as</dt><dd>ERR-MOD-071 · for weekly root-cause analysis</dd></div></dl>";
+    $("liveBadge").textContent = "Escalated — safe-stop, clinician owns the journey";
+  } else {
+    if(fails.slot || fails.epr) dec.classList.add("warn");
+    var slotText = fails.slot ? "Next nearest trust — today 16:40 (recovered slot)" : sc.slot;
+    var waitText = fails.slot ? "Slightly later than first choice — patient re-notified automatically" : sc.wait;
+    dec.innerHTML = "<h3>✓ Journey complete — " + esc(sc.label) + "</h3><p style='margin:0'>Every step passed the Safety Agent, and the full journey has been written back to the EPR in FHIR R4" + (fails.epr ? " (write queued — EPR recovering)" : "") + ".</p><dl><div><dt>Pathway</dt><dd>" + esc(sc.pathway) + "</dd></div><div><dt>Slot</dt><dd>" + esc(slotText) + "</dd></div><div><dt>Expected wait</dt><dd>" + esc(waitText) + "</dd></div><div><dt>Channel</dt><dd>" + esc($("channel").value) + "</dd></div></dl>";
+    $("liveBadge").textContent = "Complete — all 7 steps passed safety checks";
+  }
+  $("liveBadge").className = "live-badge on";
+  $("runBtn").disabled = false;
+  running = false;
+}
+$("runBtn").addEventListener("click", runJourney);
+$("resetBtn").addEventListener("click", function(){
+  if(running) return;
+  $("steps").innerHTML = ""; $("decision").className = "decision"; $("decision").innerHTML = "";
+  $("emptyState").style.display = "block";
+  $("liveBadge").textContent = "Idle — waiting for a request"; $("liveBadge").className = "live-badge";
+  $("failEpr").checked = $("failSlot").checked = $("failConf").checked = false;
+});
+
+/* ---------- Live NHS standards chart (baked snapshot, fetched 29 Nov 2026) ---------- */
+/* Single source for the chart: NHS England releases published 12 Nov 2026 (see Sources). */
+var STANDARDS_DATA = [
+  {label:"RTT within 18 wks", actual:65.8, target:92, unit:"%", note:"Sep 2026"},
+  {label:"A&E within 4 hrs", actual:74.0, target:95, unit:"%", note:"Oct 2026"},
+  {label:"Cancer 62-day", actual:70.7, target:85, unit:"%", note:"Sep 2026"},
+  {label:"Cancer 28-day FDS", actual:76.2, target:80, unit:"%", note:"Sep 2026"},
+  {label:"Cancer 31-day", actual:91.5, target:96, unit:"%", note:"Sep 2026"},
+  {label:"Diagnostics ≤6 wks*", actual:77.4, target:99, unit:"%", note:"Sep 2026 · *100 − 22.6% over 6 wks"}
+];
+(function(){
+  var el = document.getElementById("chartStandards");
+  if(!el) return;
+  var max = 100, W = 560, rowH = 36, top = 8, labelW = 138, plotW = W - labelW - 92;
+  var H = top + STANDARDS_DATA.length * rowH + 28;
+  var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Bar chart: NHS performance against each standard, latest published month">';
+  [0,25,50,75,100].forEach(function(t){
+    var x = labelW + (t / max) * plotW;
+    svg += '<line x1="' + x + '" y1="' + top + '" x2="' + x + '" y2="' + (H - 26) + '" stroke="var(--line)" stroke-width="1"/>' +
+           '<text x="' + x + '" y="' + (H - 10) + '" font-size="11" fill="var(--muted)" text-anchor="middle">' + t + '%</text>';
+  });
+  STANDARDS_DATA.forEach(function(d, i){
+    var y = top + i * rowH, w = (d.actual / max) * plotW, tx = labelW + (d.target / max) * plotW;
+    var gap = (d.target - d.actual).toFixed(1);
+    svg += '<text x="' + (labelW - 8) + '" y="' + (y + 15) + '" font-size="12.5" fill="var(--ink)" text-anchor="end">' + d.label + '</text>' +
+           '<text x="' + (labelW - 8) + '" y="' + (y + 29) + '" font-size="10.5" fill="var(--muted)" text-anchor="end">' + d.note + '</text>' +
+           '<rect x="' + labelW + '" y="' + (y + 4) + '" width="' + w + '" height="20" rx="4" fill="#b91c0f"/>' +
+           '<line x1="' + tx + '" y1="' + y + '" x2="' + tx + '" y2="' + (y + 28) + '" stroke="var(--ink)" stroke-width="3"/>' +
+           '<text x="' + (labelW + w + 7) + '" y="' + (y + 19) + '" font-size="12" font-weight="700" fill="var(--ink)">' + d.actual + '% vs ' + d.target + '% (−' + gap + ')</text>';
+  });
+  svg += "</svg>";
+  el.innerHTML = svg + '<p class="sub" style="margin-top:2px">All six standards missed in the latest month. The smallest gap is the cancer 28-day standard (−3.8 points); the largest are diagnostics (−21.6 points, expressed as within-6-weeks) and RTT (−26.2 points). Source: NHS England, published 12 November 2026; snapshot fetched 29 November 2026.</p>';
+})();
+
+/* ---------- Charts (hand-authored SVG, single data source per chart) ---------- */
+/* Prototype sample dataset — fixed illustrative values, labelled as such in the UI. */
+var ERR_DATA = [
+  {label:"Scheduling conflict", v:22, color:"#005eb8"},
+  {label:"Data quality", v:18, color:"#007a74"},
+  {label:"Integration / EPR", v:14, color:"#0072ce"},
+  {label:"Triage uncertainty", v:9, color:"#ed8b00"},
+  {label:"Comms delivery", v:6, color:"#007f3b"},
+  {label:"Safety block", v:4, color:"#b91c0f"}
+];
+(function(){
+  var max = 25, W = 560, rowH = 34, top = 8, labelW = 132, plotW = W - labelW - 44;
+  var H = top + ERR_DATA.length * rowH + 26;
+  var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Bar chart: errors per 1,000 journeys by category">';
+  [0,5,10,15,20,25].forEach(function(t){
+    var x = labelW + (t / max) * plotW;
+    svg += '<line x1="' + x + '" y1="' + top + '" x2="' + x + '" y2="' + (H - 24) + '" stroke="var(--line)" stroke-width="1"/>' +
+           '<text x="' + x + '" y="' + (H - 8) + '" font-size="11" fill="var(--muted)" text-anchor="middle">' + t + '</text>';
+  });
+  ERR_DATA.forEach(function(d, i){
+    var y = top + i * rowH, w = (d.v / max) * plotW;
+    svg += '<text x="' + (labelW - 8) + '" y="' + (y + 19) + '" font-size="12.5" fill="var(--ink)" text-anchor="end">' + d.label + '</text>' +
+           '<rect x="' + labelW + '" y="' + (y + 5) + '" width="' + w + '" height="20" rx="4" fill="' + d.color + '"/>' +
+           '<text x="' + (labelW + w + 7) + '" y="' + (y + 20) + '" font-size="12.5" font-weight="700" fill="var(--ink)">' + d.v + '</text>';
+  });
+  svg += '<text x="' + (labelW + plotW / 2) + '" y="' + (H - 8) + '" font-size="0" fill="var(--muted)"></text></svg>';
+  $("chartErrors").innerHTML = svg + '<p class="sub" style="margin-top:2px">Total: ' + ERR_DATA.reduce(function(a,d){return a+d.v;},0) + ' errors per 1,000 journeys in the sample. Scheduling conflicts are the top category — which is why cross-trust slot-holding is a Phase 1 feature.</p>';
+})();
+
+var REC_DATA = [
+  {label:"Auto-recovered (retry / fallback)", v:47, color:"#007f3b"},
+  {label:"Agent retry with another skill", v:15, color:"#005eb8"},
+  {label:"Escalated to a human", v:9, color:"#ed8b00"},
+  {label:"Safe-stop", v:2, color:"#b91c0f"}
+];
+(function(){
+  var total = REC_DATA.reduce(function(a,d){return a+d.v;},0);
+  var W = 560, H = 118, x = 0, svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Stacked bar: how errors resolve">';
+  REC_DATA.forEach(function(d){
+    var w = (d.v / total) * W;
+    svg += '<rect x="' + x + '" y="6" width="' + Math.max(w - 2, 2) + '" height="30" rx="4" fill="' + d.color + '"/>';
+    x += w;
+  });
+  var ly = 52;
+  REC_DATA.forEach(function(d){
+    var pct = Math.round((d.v / total) * 100);
+    svg += '<rect x="0" y="' + (ly + 3) + '" width="11" height="11" rx="2" fill="' + d.color + '"/>' +
+           '<text x="17" y="' + (ly + 13) + '" font-size="12.5" fill="var(--ink)">' + d.label + ' — <tspan font-weight="700">' + d.v + ' (' + pct + '%)</tspan></text>';
+    ly += 17;
+  });
+  svg += "</svg>";
+  $("chartRecovery").innerHTML = svg;
+  var auto = REC_DATA[0].v + REC_DATA[1].v;
+  $("recoverySummary").textContent = auto + " of " + total + " errors (" + Math.round(auto/total*100) + "%) resolve without a human; " + REC_DATA[2].v + " escalate and " + REC_DATA[3].v + " safe-stop.";
+})();
+</script>
+</body>
+</html>
