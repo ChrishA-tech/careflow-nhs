@@ -1,0 +1,1406 @@
+[
+  {
+    "id": "01",
+    "name": "Intake and identity",
+    "count": 35,
+    "skills": [
+      {
+        "id": "CF-01-001",
+        "name": "NHS number verification"
+      },
+      {
+        "id": "CF-01-002",
+        "name": "Identity confirmation"
+      },
+      {
+        "id": "CF-01-003",
+        "name": "Duplicate record detection"
+      },
+      {
+        "id": "CF-01-004",
+        "name": "Record merge request"
+      },
+      {
+        "id": "CF-01-005",
+        "name": "GP registration check"
+      },
+      {
+        "id": "CF-01-006",
+        "name": "Consent capture"
+      },
+      {
+        "id": "CF-01-007",
+        "name": "Consent withdrawal handling"
+      },
+      {
+        "id": "CF-01-008",
+        "name": "Language preference capture"
+      },
+      {
+        "id": "CF-01-009",
+        "name": "Interpreter need flag"
+      },
+      {
+        "id": "CF-01-010",
+        "name": "Accessibility need capture"
+      },
+      {
+        "id": "CF-01-011",
+        "name": "Communication preference"
+      },
+      {
+        "id": "CF-01-012",
+        "name": "Next-of-kin capture"
+      },
+      {
+        "id": "CF-01-013",
+        "name": "Carer identification"
+      },
+      {
+        "id": "CF-01-014",
+        "name": "Power of attorney check"
+      },
+      {
+        "id": "CF-01-015",
+        "name": "Safeguarding flag"
+      },
+      {
+        "id": "CF-01-016",
+        "name": "Vulnerability flag"
+      },
+      {
+        "id": "CF-01-017",
+        "name": "Address verification"
+      },
+      {
+        "id": "CF-01-018",
+        "name": "Contact detail update"
+      },
+      {
+        "id": "CF-01-019",
+        "name": "Bereavement record check"
+      },
+      {
+        "id": "CF-01-020",
+        "name": "Temporary resident handling"
+      },
+      {
+        "id": "CF-01-021",
+        "name": "Overseas visitor status check"
+      },
+      {
+        "id": "CF-01-022",
+        "name": "Chargeability referral"
+      },
+      {
+        "id": "CF-01-023",
+        "name": "Age and eligibility check"
+      },
+      {
+        "id": "CF-01-024",
+        "name": "Pregnancy status capture"
+      },
+      {
+        "id": "CF-01-025",
+        "name": "Allergy summary intake"
+      },
+      {
+        "id": "CF-01-026",
+        "name": "Medication summary intake"
+      },
+      {
+        "id": "CF-01-027",
+        "name": "Long-term condition flag"
+      },
+      {
+        "id": "CF-01-028",
+        "name": "Frailty flag"
+      },
+      {
+        "id": "CF-01-029",
+        "name": "Learning disability flag"
+      },
+      {
+        "id": "CF-01-030",
+        "name": "Dementia flag"
+      },
+      {
+        "id": "CF-01-031",
+        "name": "Mental health flag"
+      },
+      {
+        "id": "CF-01-032",
+        "name": "End-of-life preference capture"
+      },
+      {
+        "id": "CF-01-033",
+        "name": "DNACPR status view"
+      },
+      {
+        "id": "CF-01-034",
+        "name": "Advance decision flag"
+      },
+      {
+        "id": "CF-01-035",
+        "name": "Intake completeness check"
+      }
+    ]
+  },
+  {
+    "id": "02",
+    "name": "Triage and clinical navigation",
+    "count": 30,
+    "skills": [
+      {
+        "id": "CF-02-001",
+        "name": "Structured symptom intake"
+      },
+      {
+        "id": "CF-02-002",
+        "name": "Free-text symptom parsing"
+      },
+      {
+        "id": "CF-02-003",
+        "name": "Red-flag scan"
+      },
+      {
+        "id": "CF-02-004",
+        "name": "Chest pain pathway triage"
+      },
+      {
+        "id": "CF-02-005",
+        "name": "Stroke FAST check"
+      },
+      {
+        "id": "CF-02-006",
+        "name": "Sepsis screen"
+      },
+      {
+        "id": "CF-02-007",
+        "name": "Breathlessness triage"
+      },
+      {
+        "id": "CF-02-008",
+        "name": "Abdominal pain triage"
+      },
+      {
+        "id": "CF-02-009",
+        "name": "Head injury triage"
+      },
+      {
+        "id": "CF-02-010",
+        "name": "Falls assessment"
+      },
+      {
+        "id": "CF-02-011",
+        "name": "NEWS2 scoring"
+      },
+      {
+        "id": "CF-02-012",
+        "name": "Pain scoring"
+      },
+      {
+        "id": "CF-02-013",
+        "name": "Mental health crisis routing"
+      },
+      {
+        "id": "CF-02-014",
+        "name": "Self-harm risk routing"
+      },
+      {
+        "id": "CF-02-015",
+        "name": "Paediatric triage routing"
+      },
+      {
+        "id": "CF-02-016",
+        "name": "Pregnancy triage routing"
+      },
+      {
+        "id": "CF-02-017",
+        "name": "Frailty assessment"
+      },
+      {
+        "id": "CF-02-018",
+        "name": "Dementia-aware routing"
+      },
+      {
+        "id": "CF-02-019",
+        "name": "Learning disability routing"
+      },
+      {
+        "id": "CF-02-020",
+        "name": "Substance use routing"
+      },
+      {
+        "id": "CF-02-021",
+        "name": "Dental problem routing"
+      },
+      {
+        "id": "CF-02-022",
+        "name": "Eye problem routing"
+      },
+      {
+        "id": "CF-02-023",
+        "name": "Minor illness routing"
+      },
+      {
+        "id": "CF-02-024",
+        "name": "Minor injury routing"
+      },
+      {
+        "id": "CF-02-025",
+        "name": "Self-care advice routing"
+      },
+      {
+        "id": "CF-02-026",
+        "name": "Pharmacy-first routing"
+      },
+      {
+        "id": "CF-02-027",
+        "name": "Urgency banding 1-5"
+      },
+      {
+        "id": "CF-02-028",
+        "name": "Triage confidence scoring"
+      },
+      {
+        "id": "CF-02-029",
+        "name": "Clinician override capture"
+      },
+      {
+        "id": "CF-02-030",
+        "name": "Re-triage on deterioration"
+      }
+    ]
+  },
+  {
+    "id": "03",
+    "name": "GP and primary care",
+    "count": 30,
+    "skills": [
+      {
+        "id": "CF-03-001",
+        "name": "Same-day GP slot finder"
+      },
+      {
+        "id": "CF-03-002",
+        "name": "Routine GP slot finder"
+      },
+      {
+        "id": "CF-03-003",
+        "name": "GP callback booking"
+      },
+      {
+        "id": "CF-03-004",
+        "name": "eConsult triage"
+      },
+      {
+        "id": "CF-03-005",
+        "name": "Nurse appointment booking"
+      },
+      {
+        "id": "CF-03-006",
+        "name": "HCA appointment booking"
+      },
+      {
+        "id": "CF-03-007",
+        "name": "Phlebotomy booking in primary care"
+      },
+      {
+        "id": "CF-03-008",
+        "name": "Long-term condition review booking"
+      },
+      {
+        "id": "CF-03-009",
+        "name": "Asthma review recall"
+      },
+      {
+        "id": "CF-03-010",
+        "name": "Diabetes review recall"
+      },
+      {
+        "id": "CF-03-011",
+        "name": "Hypertension review recall"
+      },
+      {
+        "id": "CF-03-012",
+        "name": "Vaccination recall"
+      },
+      {
+        "id": "CF-03-013",
+        "name": "Cervical screening recall"
+      },
+      {
+        "id": "CF-03-014",
+        "name": "Childhood immunisation recall"
+      },
+      {
+        "id": "CF-03-015",
+        "name": "Health check invitation"
+      },
+      {
+        "id": "CF-03-016",
+        "name": "Medication review booking"
+      },
+      {
+        "id": "CF-03-017",
+        "name": "Contraception appointment routing"
+      },
+      {
+        "id": "CF-03-018",
+        "name": "Antenatal appointment routing"
+      },
+      {
+        "id": "CF-03-019",
+        "name": "Postnatal check booking"
+      },
+      {
+        "id": "CF-03-020",
+        "name": "In-practice minor surgery referral"
+      },
+      {
+        "id": "CF-03-021",
+        "name": "Social prescribing referral"
+      },
+      {
+        "id": "CF-03-022",
+        "name": "Physiotherapy first-contact routing"
+      },
+      {
+        "id": "CF-03-023",
+        "name": "Mental health practitioner routing"
+      },
+      {
+        "id": "CF-03-024",
+        "name": "Pharmacy referral from GP"
+      },
+      {
+        "id": "CF-03-025",
+        "name": "GP appointment reminder"
+      },
+      {
+        "id": "CF-03-026",
+        "name": "Did-not-attend follow-up"
+      },
+      {
+        "id": "CF-03-027",
+        "name": "Primary care waitlist validation"
+      },
+      {
+        "id": "CF-03-028",
+        "name": "Patient choice of clinician"
+      },
+      {
+        "id": "CF-03-029",
+        "name": "Interpreter-linked booking"
+      },
+      {
+        "id": "CF-03-030",
+        "name": "Accessible appointment booking"
+      }
+    ]
+  },
+  {
+    "id": "04",
+    "name": "A&E and emergency care",
+    "count": 30,
+    "skills": [
+      {
+        "id": "CF-04-001",
+        "name": "Arrival registration support"
+      },
+      {
+        "id": "CF-04-002",
+        "name": "A&E streaming"
+      },
+      {
+        "id": "CF-04-003",
+        "name": "Minors and majors split"
+      },
+      {
+        "id": "CF-04-004",
+        "name": "Resus alert support"
+      },
+      {
+        "id": "CF-04-005",
+        "name": "4-hour clock tracking"
+      },
+      {
+        "id": "CF-04-006",
+        "name": "12-hour breach alert"
+      },
+      {
+        "id": "CF-04-007",
+        "name": "Sepsis alert escalation"
+      },
+      {
+        "id": "CF-04-008",
+        "name": "Chest pain pathway tracking"
+      },
+      {
+        "id": "CF-04-009",
+        "name": "Stroke pathway tracking"
+      },
+      {
+        "id": "CF-04-010",
+        "name": "Trauma call support"
+      },
+      {
+        "id": "CF-04-011",
+        "name": "Ambulance handover tracking"
+      },
+      {
+        "id": "CF-04-012",
+        "name": "Cubicle allocation support"
+      },
+      {
+        "id": "CF-04-013",
+        "name": "Waiting room re-assessment prompt"
+      },
+      {
+        "id": "CF-04-014",
+        "name": "Left-before-seen follow-up"
+      },
+      {
+        "id": "CF-04-015",
+        "name": "Urgent treatment centre redirect"
+      },
+      {
+        "id": "CF-04-016",
+        "name": "Pharmacy redirect from A&E"
+      },
+      {
+        "id": "CF-04-017",
+        "name": "Mental health liaison referral"
+      },
+      {
+        "id": "CF-04-018",
+        "name": "Paediatric A&E routing"
+      },
+      {
+        "id": "CF-04-019",
+        "name": "Frailty unit routing"
+      },
+      {
+        "id": "CF-04-020",
+        "name": "Same-day emergency care routing"
+      },
+      {
+        "id": "CF-04-021",
+        "name": "Discharge lounge referral"
+      },
+      {
+        "id": "CF-04-022",
+        "name": "Specialty referral from A&E"
+      },
+      {
+        "id": "CF-04-023",
+        "name": "Diagnostics fast-track from A&E"
+      },
+      {
+        "id": "CF-04-024",
+        "name": "Observation ward placement"
+      },
+      {
+        "id": "CF-04-025",
+        "name": "Breach reason coding"
+      },
+      {
+        "id": "CF-04-026",
+        "name": "Escalation to site team"
+      },
+      {
+        "id": "CF-04-027",
+        "name": "Patient wait updates in A&E"
+      },
+      {
+        "id": "CF-04-028",
+        "name": "Relative and carer updates"
+      },
+      {
+        "id": "CF-04-029",
+        "name": "A&E attendance summary"
+      },
+      {
+        "id": "CF-04-030",
+        "name": "A&E safety-netting advice"
+      }
+    ]
+  },
+  {
+    "id": "05",
+    "name": "Beds, wards and discharge",
+    "count": 25,
+    "skills": [
+      {
+        "id": "CF-05-001",
+        "name": "Live bed finder"
+      },
+      {
+        "id": "CF-05-002",
+        "name": "Bed type matching"
+      },
+      {
+        "id": "CF-05-003",
+        "name": "Ward placement suggestion"
+      },
+      {
+        "id": "CF-05-004",
+        "name": "Outlier placement alert"
+      },
+      {
+        "id": "CF-05-005",
+        "name": "Discharge readiness check"
+      },
+      {
+        "id": "CF-05-006",
+        "name": "Estimated discharge date tracking"
+      },
+      {
+        "id": "CF-05-007",
+        "name": "Criteria-to-reside check"
+      },
+      {
+        "id": "CF-05-008",
+        "name": "Pharmacy TTO tracking"
+      },
+      {
+        "id": "CF-05-009",
+        "name": "Discharge summary drafting support"
+      },
+      {
+        "id": "CF-05-010",
+        "name": "Discharge transport booking"
+      },
+      {
+        "id": "CF-05-011",
+        "name": "Community bed finder"
+      },
+      {
+        "id": "CF-05-012",
+        "name": "Care package referral"
+      },
+      {
+        "id": "CF-05-013",
+        "name": "District nurse referral"
+      },
+      {
+        "id": "CF-05-014",
+        "name": "Reablement referral"
+      },
+      {
+        "id": "CF-05-015",
+        "name": "Hospice referral routing"
+      },
+      {
+        "id": "CF-05-016",
+        "name": "Delayed discharge alert"
+      },
+      {
+        "id": "CF-05-017",
+        "name": "Board round action tracker"
+      },
+      {
+        "id": "CF-05-018",
+        "name": "Discharge lounge booking"
+      },
+      {
+        "id": "CF-05-019",
+        "name": "Weekend discharge planner"
+      },
+      {
+        "id": "CF-05-020",
+        "name": "Infection-control bed flag"
+      },
+      {
+        "id": "CF-05-021",
+        "name": "Side-room requirement flag"
+      },
+      {
+        "id": "CF-05-022",
+        "name": "Bariatric bed flag"
+      },
+      {
+        "id": "CF-05-023",
+        "name": "Dementia-friendly placement"
+      },
+      {
+        "id": "CF-05-024",
+        "name": "End-of-life placement support"
+      },
+      {
+        "id": "CF-05-025",
+        "name": "Discharge confirmation to GP"
+      }
+    ]
+  },
+  {
+    "id": "06",
+    "name": "Diagnostics and referrals",
+    "count": 25,
+    "skills": [
+      {
+        "id": "CF-06-001",
+        "name": "Test ordering support"
+      },
+      {
+        "id": "CF-06-002",
+        "name": "Blood test booking"
+      },
+      {
+        "id": "CF-06-003",
+        "name": "ECG booking"
+      },
+      {
+        "id": "CF-06-004",
+        "name": "X-ray booking"
+      },
+      {
+        "id": "CF-06-005",
+        "name": "CT slot matching"
+      },
+      {
+        "id": "CF-06-006",
+        "name": "MRI slot matching"
+      },
+      {
+        "id": "CF-06-007",
+        "name": "Ultrasound slot matching"
+      },
+      {
+        "id": "CF-06-008",
+        "name": "Endoscopy slot matching"
+      },
+      {
+        "id": "CF-06-009",
+        "name": "6-week diagnostic clock tracking"
+      },
+      {
+        "id": "CF-06-010",
+        "name": "Referral completeness check"
+      },
+      {
+        "id": "CF-06-011",
+        "name": "Referral vetting support"
+      },
+      {
+        "id": "CF-06-012",
+        "name": "Two-week cancer pathway tracking"
+      },
+      {
+        "id": "CF-06-013",
+        "name": "Advice-and-guidance request"
+      },
+      {
+        "id": "CF-06-014",
+        "name": "Results routing"
+      },
+      {
+        "id": "CF-06-015",
+        "name": "Abnormal result alert"
+      },
+      {
+        "id": "CF-06-016",
+        "name": "Result acknowledgement tracking"
+      },
+      {
+        "id": "CF-06-017",
+        "name": "Repeat test scheduling"
+      },
+      {
+        "id": "CF-06-018",
+        "name": "Diagnostic DNA recovery"
+      },
+      {
+        "id": "CF-06-019",
+        "name": "Preparation instructions delivery"
+      },
+      {
+        "id": "CF-06-020",
+        "name": "Contrast allergy check"
+      },
+      {
+        "id": "CF-06-021",
+        "name": "Implant and pacemaker check for MRI"
+      },
+      {
+        "id": "CF-06-022",
+        "name": "Pregnancy check for imaging"
+      },
+      {
+        "id": "CF-06-023",
+        "name": "Diagnostic report chase"
+      },
+      {
+        "id": "CF-06-024",
+        "name": "Referral upgrade and downgrade flag"
+      },
+      {
+        "id": "CF-06-025",
+        "name": "Diagnostics capacity alert"
+      }
+    ]
+  },
+  {
+    "id": "07",
+    "name": "Pharmacy and prescriptions",
+    "count": 20,
+    "skills": [
+      {
+        "id": "CF-07-001",
+        "name": "Prescription request intake"
+      },
+      {
+        "id": "CF-07-002",
+        "name": "Repeat prescription processing support"
+      },
+      {
+        "id": "CF-07-003",
+        "name": "Allergy interaction check"
+      },
+      {
+        "id": "CF-07-004",
+        "name": "Drug interaction check"
+      },
+      {
+        "id": "CF-07-005",
+        "name": "Formulary check"
+      },
+      {
+        "id": "CF-07-006",
+        "name": "Discharge medicines reconciliation"
+      },
+      {
+        "id": "CF-07-007",
+        "name": "TTO medicines tracking"
+      },
+      {
+        "id": "CF-07-008",
+        "name": "Controlled drug flag"
+      },
+      {
+        "id": "CF-07-009",
+        "name": "High-risk medicine flag"
+      },
+      {
+        "id": "CF-07-010",
+        "name": "Anticoagulation flag"
+      },
+      {
+        "id": "CF-07-011",
+        "name": "Insulin plan flag"
+      },
+      {
+        "id": "CF-07-012",
+        "name": "Inhaler technique referral"
+      },
+      {
+        "id": "CF-07-013",
+        "name": "Pharmacy-first consultation booking"
+      },
+      {
+        "id": "CF-07-014",
+        "name": "New medicine service referral"
+      },
+      {
+        "id": "CF-07-015",
+        "name": "Medication delivery arrangement"
+      },
+      {
+        "id": "CF-07-016",
+        "name": "Compliance aid request"
+      },
+      {
+        "id": "CF-07-017",
+        "name": "Medication shortage alert"
+      },
+      {
+        "id": "CF-07-018",
+        "name": "Formulary substitution suggestion"
+      },
+      {
+        "id": "CF-07-019",
+        "name": "Medication counselling referral"
+      },
+      {
+        "id": "CF-07-020",
+        "name": "Medicines helpline routing"
+      }
+    ]
+  },
+  {
+    "id": "08",
+    "name": "Staffing and capacity",
+    "count": 25,
+    "skills": [
+      {
+        "id": "CF-08-001",
+        "name": "Rota gap detection"
+      },
+      {
+        "id": "CF-08-002",
+        "name": "Locum matching support"
+      },
+      {
+        "id": "CF-08-003",
+        "name": "Bank staff matching"
+      },
+      {
+        "id": "CF-08-004",
+        "name": "Agency request drafting"
+      },
+      {
+        "id": "CF-08-005",
+        "name": "Theatre list optimisation"
+      },
+      {
+        "id": "CF-08-006",
+        "name": "Clinic template optimisation"
+      },
+      {
+        "id": "CF-08-007",
+        "name": "Overbooking guard"
+      },
+      {
+        "id": "CF-08-008",
+        "name": "Under-utilisation alert"
+      },
+      {
+        "id": "CF-08-009",
+        "name": "Sickness absence impact check"
+      },
+      {
+        "id": "CF-08-010",
+        "name": "Annual leave clash check"
+      },
+      {
+        "id": "CF-08-011",
+        "name": "Skill-mix check"
+      },
+      {
+        "id": "CF-08-012",
+        "name": "Consultant job-plan clash check"
+      },
+      {
+        "id": "CF-08-013",
+        "name": "On-call rota check"
+      },
+      {
+        "id": "CF-08-014",
+        "name": "Escalation rota publishing"
+      },
+      {
+        "id": "CF-08-015",
+        "name": "Winter surge planning"
+      },
+      {
+        "id": "CF-08-016",
+        "name": "Elective recovery planning"
+      },
+      {
+        "id": "CF-08-017",
+        "name": "Mutual aid request drafting"
+      },
+      {
+        "id": "CF-08-018",
+        "name": "Staff redeployment suggestion"
+      },
+      {
+        "id": "CF-08-019",
+        "name": "Overtime limit check"
+      },
+      {
+        "id": "CF-08-020",
+        "name": "Rest-break compliance check"
+      },
+      {
+        "id": "CF-08-021",
+        "name": "Mandatory training flag"
+      },
+      {
+        "id": "CF-08-022",
+        "name": "New starter readiness check"
+      },
+      {
+        "id": "CF-08-023",
+        "name": "Capacity huddle summary"
+      },
+      {
+        "id": "CF-08-024",
+        "name": "Daily site report drafting"
+      },
+      {
+        "id": "CF-08-025",
+        "name": "Staff wellbeing signposting"
+      }
+    ]
+  },
+  {
+    "id": "09",
+    "name": "Ambulance and transport",
+    "count": 20,
+    "skills": [
+      {
+        "id": "CF-09-001",
+        "name": "Call prioritisation support Cat 1-4"
+      },
+      {
+        "id": "CF-09-002",
+        "name": "Hear-and-treat routing support"
+      },
+      {
+        "id": "CF-09-003",
+        "name": "See-and-treat routing support"
+      },
+      {
+        "id": "CF-09-004",
+        "name": "Alternative pathway suggestion"
+      },
+      {
+        "id": "CF-09-005",
+        "name": "Handover delay alert"
+      },
+      {
+        "id": "CF-09-006",
+        "name": "Hospital divert status check"
+      },
+      {
+        "id": "CF-09-007",
+        "name": "Non-emergency transport booking"
+      },
+      {
+        "id": "CF-09-008",
+        "name": "Inter-hospital transfer booking"
+      },
+      {
+        "id": "CF-09-009",
+        "name": "Repatriation booking support"
+      },
+      {
+        "id": "CF-09-010",
+        "name": "Bariatric transport flag"
+      },
+      {
+        "id": "CF-09-011",
+        "name": "Infection-control transport flag"
+      },
+      {
+        "id": "CF-09-012",
+        "name": "Mental health transport routing"
+      },
+      {
+        "id": "CF-09-013",
+        "name": "End-of-life transport priority"
+      },
+      {
+        "id": "CF-09-014",
+        "name": "Transport ETA updates"
+      },
+      {
+        "id": "CF-09-015",
+        "name": "Transport DNA recovery"
+      },
+      {
+        "id": "CF-09-016",
+        "name": "Volunteer driver routing"
+      },
+      {
+        "id": "CF-09-017",
+        "name": "Community first responder alert support"
+      },
+      {
+        "id": "CF-09-018",
+        "name": "Frequent caller flag"
+      },
+      {
+        "id": "CF-09-019",
+        "name": "Falls pickup service routing"
+      },
+      {
+        "id": "CF-09-020",
+        "name": "Transport cancellation handling"
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "name": "Communication and access",
+    "count": 25,
+    "skills": [
+      {
+        "id": "CF-10-001",
+        "name": "Appointment confirmation"
+      },
+      {
+        "id": "CF-10-002",
+        "name": "Appointment reminder by SMS"
+      },
+      {
+        "id": "CF-10-003",
+        "name": "Appointment reminder by voice"
+      },
+      {
+        "id": "CF-10-004",
+        "name": "Live wait estimate"
+      },
+      {
+        "id": "CF-10-005",
+        "name": "Queue position update"
+      },
+      {
+        "id": "CF-10-006",
+        "name": "Delay notification"
+      },
+      {
+        "id": "CF-10-007",
+        "name": "Results-ready notification"
+      },
+      {
+        "id": "CF-10-008",
+        "name": "Referral status update"
+      },
+      {
+        "id": "CF-10-009",
+        "name": "Discharge notification to GP"
+      },
+      {
+        "id": "CF-10-010",
+        "name": "Discharge notification to carer"
+      },
+      {
+        "id": "CF-10-011",
+        "name": "Easy-read letter generation"
+      },
+      {
+        "id": "CF-10-012",
+        "name": "Large-print letter generation"
+      },
+      {
+        "id": "CF-10-013",
+        "name": "Translated message generation"
+      },
+      {
+        "id": "CF-10-014",
+        "name": "BSL and interpreter booking"
+      },
+      {
+        "id": "CF-10-015",
+        "name": "Text relay support"
+      },
+      {
+        "id": "CF-10-016",
+        "name": "Digital exclusion fallback by phone or post"
+      },
+      {
+        "id": "CF-10-017",
+        "name": "No-show rebooking offer"
+      },
+      {
+        "id": "CF-10-018",
+        "name": "Complaint routing"
+      },
+      {
+        "id": "CF-10-019",
+        "name": "PALS referral"
+      },
+      {
+        "id": "CF-10-020",
+        "name": "Feedback survey dispatch"
+      },
+      {
+        "id": "CF-10-021",
+        "name": "Bereavement-sensitive message suppression"
+      },
+      {
+        "id": "CF-10-022",
+        "name": "Safeguarding-safe messaging check"
+      },
+      {
+        "id": "CF-10-023",
+        "name": "Channel preference enforcement"
+      },
+      {
+        "id": "CF-10-024",
+        "name": "Message delivery tracking"
+      },
+      {
+        "id": "CF-10-025",
+        "name": "Failed contact recovery"
+      }
+    ]
+  },
+  {
+    "id": "11",
+    "name": "Forecasting, data and optimisation",
+    "count": 25,
+    "skills": [
+      {
+        "id": "CF-11-001",
+        "name": "Hourly demand forecast"
+      },
+      {
+        "id": "CF-11-002",
+        "name": "Daily demand forecast"
+      },
+      {
+        "id": "CF-11-003",
+        "name": "No-show prediction"
+      },
+      {
+        "id": "CF-11-004",
+        "name": "Waiting list validation"
+      },
+      {
+        "id": "CF-11-005",
+        "name": "Waiting list cleansing support"
+      },
+      {
+        "id": "CF-11-006",
+        "name": "RTT clock tracking"
+      },
+      {
+        "id": "CF-11-007",
+        "name": "RTT breach forecast"
+      },
+      {
+        "id": "CF-11-008",
+        "name": "Slot utilisation analysis"
+      },
+      {
+        "id": "CF-11-009",
+        "name": "Bottleneck detection"
+      },
+      {
+        "id": "CF-11-010",
+        "name": "Clinic DNA analysis"
+      },
+      {
+        "id": "CF-11-011",
+        "name": "Bed occupancy forecast"
+      },
+      {
+        "id": "CF-11-012",
+        "name": "A&E attendance forecast"
+      },
+      {
+        "id": "CF-11-013",
+        "name": "Ambulance demand forecast"
+      },
+      {
+        "id": "CF-11-014",
+        "name": "Seasonal surge forecast"
+      },
+      {
+        "id": "CF-11-015",
+        "name": "Staffing demand forecast"
+      },
+      {
+        "id": "CF-11-016",
+        "name": "Diagnostics demand forecast"
+      },
+      {
+        "id": "CF-11-017",
+        "name": "Equity of wait analysis"
+      },
+      {
+        "id": "CF-11-018",
+        "name": "Postcode access analysis"
+      },
+      {
+        "id": "CF-11-019",
+        "name": "Deprivation-weighted prioritisation support"
+      },
+      {
+        "id": "CF-11-020",
+        "name": "What-if capacity simulation"
+      },
+      {
+        "id": "CF-11-021",
+        "name": "Recovery trajectory modelling"
+      },
+      {
+        "id": "CF-11-022",
+        "name": "Data quality alert"
+      },
+      {
+        "id": "CF-11-023",
+        "name": "Duplicate pathway detection"
+      },
+      {
+        "id": "CF-11-024",
+        "name": "Pathway variation analysis"
+      },
+      {
+        "id": "CF-11-025",
+        "name": "Benefit tracking dashboard"
+      }
+    ]
+  },
+  {
+    "id": "12",
+    "name": "Safety, compliance and audit",
+    "count": 40,
+    "skills": [
+      {
+        "id": "CF-12-001",
+        "name": "Pre-action safety check"
+      },
+      {
+        "id": "CF-12-002",
+        "name": "Clinical rule validation"
+      },
+      {
+        "id": "CF-12-003",
+        "name": "Confidence threshold enforcement"
+      },
+      {
+        "id": "CF-12-004",
+        "name": "Human-in-the-loop escalation"
+      },
+      {
+        "id": "CF-12-005",
+        "name": "Clinician override logging"
+      },
+      {
+        "id": "CF-12-006",
+        "name": "Consent audit"
+      },
+      {
+        "id": "CF-12-007",
+        "name": "GDPR purpose check"
+      },
+      {
+        "id": "CF-12-008",
+        "name": "Data minimisation check"
+      },
+      {
+        "id": "CF-12-009",
+        "name": "Retention rule enforcement"
+      },
+      {
+        "id": "CF-12-010",
+        "name": "Access control check"
+      },
+      {
+        "id": "CF-12-011",
+        "name": "Role-based permission check"
+      },
+      {
+        "id": "CF-12-012",
+        "name": "Audit trail generation"
+      },
+      {
+        "id": "CF-12-013",
+        "name": "Incident logging"
+      },
+      {
+        "id": "CF-12-014",
+        "name": "Near-miss logging"
+      },
+      {
+        "id": "CF-12-015",
+        "name": "Serious incident flag"
+      },
+      {
+        "id": "CF-12-016",
+        "name": "Duty of candour prompt"
+      },
+      {
+        "id": "CF-12-017",
+        "name": "Bias and equity check"
+      },
+      {
+        "id": "CF-12-018",
+        "name": "Language equity check"
+      },
+      {
+        "id": "CF-12-019",
+        "name": "Disability equity check"
+      },
+      {
+        "id": "CF-12-020",
+        "name": "Age equity check"
+      },
+      {
+        "id": "CF-12-021",
+        "name": "Prompt version control"
+      },
+      {
+        "id": "CF-12-022",
+        "name": "Model version logging"
+      },
+      {
+        "id": "CF-12-023",
+        "name": "Retrieval source logging"
+      },
+      {
+        "id": "CF-12-024",
+        "name": "Hallucination detection check"
+      },
+      {
+        "id": "CF-12-025",
+        "name": "Contradiction detection"
+      },
+      {
+        "id": "CF-12-026",
+        "name": "Out-of-scope request refusal"
+      },
+      {
+        "id": "CF-12-027",
+        "name": "Unsafe advice suppression"
+      },
+      {
+        "id": "CF-12-028",
+        "name": "Safeguarding escalation check"
+      },
+      {
+        "id": "CF-12-029",
+        "name": "Information governance check"
+      },
+      {
+        "id": "CF-12-030",
+        "name": "DPIA evidence pack generation"
+      },
+      {
+        "id": "CF-12-031",
+        "name": "DCB0129 safety case evidence"
+      },
+      {
+        "id": "CF-12-032",
+        "name": "DCB0160 safety case evidence"
+      },
+      {
+        "id": "CF-12-033",
+        "name": "Penetration test evidence tracking"
+      },
+      {
+        "id": "CF-12-034",
+        "name": "Supplier assurance check"
+      },
+      {
+        "id": "CF-12-035",
+        "name": "Change control approval"
+      },
+      {
+        "id": "CF-12-036",
+        "name": "Rollback trigger"
+      },
+      {
+        "id": "CF-12-037",
+        "name": "Kill-switch activation"
+      },
+      {
+        "id": "CF-12-038",
+        "name": "Post-incident review scheduling"
+      },
+      {
+        "id": "CF-12-039",
+        "name": "Safety dashboard reporting"
+      },
+      {
+        "id": "CF-12-040",
+        "name": "Regulatory reporting pack"
+      }
+    ]
+  }
+]
