@@ -1,12 +1,12 @@
 # CareFlow NHS
 
-An agentic AI + LLM care-navigator concept for NHS waiting times. One patient journey is run end to end — orchestrator plus specialist agents and a 330-skill catalogue — to attack the wrong referrals, empty slots and blocked beds that sit behind the queue. Every action is checked; every error is caught, contained, recovered or escalated.
+An agentic AI + LLM care-navigator concept for NHS waiting times. One patient journey is run end to end - orchestrator plus specialist agents and a 330-skill catalogue - to attack the wrong referrals, empty slots and blocked beds that sit behind the queue. Every action is checked; every error is caught, contained, recovered or escalated.
 
 **This repository holds three complementary pieces plus the supporting documents:**
 
 | Piece | Path | What it is |
 |---|---|---|
-| Interactive prototype | `careflow-prototype.html` | Self-contained HTML demo — orchestrator, 8 agents, 330-skill catalogue, 5 scenarios, failure injection, live NHS-stats section. No install. |
+| Interactive prototype | `careflow-prototype.html` | Self-contained HTML demo - orchestrator, 8 agents, 330-skill catalogue, 5 scenarios, failure injection, live NHS-stats section. No install. |
 | Phase 0 CLI | `careflow/`, `tests/` | Dependency-free Python CLI over published NHS England aggregates, a governed skill registry, and a subprocess-isolated 10-step journey simulation. |
 | LangGraph / FastAPI backend | `careflow-backend/` | The end-to-end backend: LangGraph StateGraph, 8 specialist agents, full 330-skill registry, 85% confidence gate, 5-layer error handling, `POST /journey`, 19 tests. |
 
@@ -39,7 +39,7 @@ careflow-nhs/
 
 ## 1. Interactive prototype
 
-Open `careflow-prototype.html` in any modern browser — no server, install or login. Pick a scenario (or type symptoms), optionally inject a failure, and run a journey: the orchestrator plans it, calls specialist agents and skills in order, scores confidence at every step, and the Safety Agent checks each action before it happens. Below 85% confidence the journey pauses and escalates to a human — it never books autonomously.
+Open `careflow-prototype.html` in any modern browser - no server, install or login. Pick a scenario (or type symptoms), optionally inject a failure, and run a journey: the orchestrator plans it, calls specialist agents and skills in order, scores confidence at every step, and the Safety Agent checks each action before it happens. Below 85% confidence the journey pauses and escalates to a human - it never books autonomously.
 
 ## 2. Phase 0 CLI
 
@@ -102,7 +102,7 @@ pytest -q                                      # 19 tests
 uvicorn careflow.api:app --reload              # POST /journey
 ```
 
-The LLM is a pluggable interface with a deterministic rules fallback, so it runs with no API key and no network. The 85% confidence gate is enforced in code: below it, the journey pauses and escalates — it never books. Five layers of error handling (prevent → detect → contain → recover → escalate) end in a safe-stop.
+The LLM is a pluggable interface with a deterministic rules fallback, so it runs with no API key and no network. The 85% confidence gate is enforced in code: below it, the journey pauses and escalates - it never books. Five layers of error handling (prevent → detect → contain → recover → escalate) end in a safe-stop.
 
 ---
 
@@ -110,10 +110,10 @@ The LLM is a pluggable interface with a deterministic rules fallback, so it runs
 
 - **Real:** the design, the 330-skill catalogue structure, the 10-step journey, a working Phase 0 CLI and a working LangGraph/FastAPI backend, and a dated snapshot of **public** NHS England statistics (RTT Sep 2026, A&E Oct 2026, plus diagnostics, cancer, ambulance and beds).
 - **Simulated:** all patient journeys, slots, beds and EPR write-backs use **synthetic data only**. There is no live NHS connection and no patient-level data in this repository.
-- **Not built:** live patient-level NHS integration (GP Connect / FHIR via the NHS Spine, HSCN, a data-sharing agreement, DPIA, DCB0129 / DCB0160 clinical-safety cases), production deployment, and clinical-safety certification. **This is a prototype — not a medical device, and not for real patient care.**
+- **Not built:** live patient-level NHS integration (GP Connect / FHIR via the NHS Spine, HSCN, a data-sharing agreement, DPIA, DCB0129 / DCB0160 clinical-safety cases), production deployment, and clinical-safety certification. **This is a prototype - not a medical device, and not for real patient care.**
 
 Real deployment is scoped in `careflow-pilot-proposal.pdf`: one pathway, one trust, shadow-mode, human-in-the-loop, governance first.
 
 ## Licence
 
-MIT — see `LICENSE`.
+MIT - see `LICENSE`.
